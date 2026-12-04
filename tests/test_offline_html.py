@@ -113,6 +113,12 @@ class StudioFeatureTest(unittest.TestCase):
         self.assertIn('max deviation', HTML_TEXT)
         self.assertIn('velocity variation', HTML_TEXT)
 
+    def test_mobile_grid_and_reduced_motion_hardening_are_present(self):
+        self.assertIn('.studio>*{min-width:0}', HTML_TEXT)
+        self.assertIn('select,input[type=range]{width:100%;min-width:0}', HTML_TEXT)
+        self.assertIn("prefers-reduced-motion: reduce", HTML_TEXT)
+        self.assertIn('playing: !reducedMotionQuery.matches', HTML_TEXT)
+
     def test_physical_claim_boundary_is_visible(self):
         self.assertIn('CAD render and deterministic math audit only', HTML_TEXT)
         self.assertIn('Neither artifact proves print fit', HTML_TEXT)

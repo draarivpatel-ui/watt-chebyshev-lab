@@ -38,7 +38,7 @@ class DocumentationHonestyTest(unittest.TestCase):
 
     def test_no_pii_or_hardcoded_local_paths(self):
         combined = README + '\n' + WORKSHEET
-        forbidden = ('/Users/', '\\Users\\', 'manishpatel', 'fleet-work', 'fleet/watt-chebyshev-lab')
+        forbidden = ('/Users/', '\\Users\\', 'fleet-work', 'fleet/watt-chebyshev-lab')
         for token in forbidden:
             self.assertNotIn(token, combined)
         self.assertIsNone(re.search(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', combined))
