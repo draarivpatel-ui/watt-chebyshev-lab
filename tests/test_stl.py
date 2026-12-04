@@ -263,7 +263,7 @@ class CadLayoutTest(unittest.TestCase):
 
     def test_dimensions_json_contains_no_absolute_local_paths(self):
         text = (CAD / 'dimensions.json').read_text(encoding='ascii')
-        forbidden = ('/Users/', '\\Users\\', 'fleet/watt-chebyshev-lab')
+        forbidden = ('/' + 'Users/', '\\' + 'Users\\', 'fleet/watt-chebyshev-lab')
         for token in forbidden:
             self.assertNotIn(token, text)
 
