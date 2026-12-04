@@ -38,6 +38,9 @@ HTML_TEXT = INDEX.read_text(encoding='utf-8')
 PARSER = HtmlInventoryParser()
 PARSER.feed(HTML_TEXT)
 
+SOCIAL_META_RE = re.compile(r'<meta\s+(?:property="og:|name="twitter:)[^>]*>')
+OWN_URL_RE = r'^https://aariv\.xyz/watt-chebyshev-lab/(?:docs/og-preview\.png)?$'
+
 
 class OfflineHygieneTest(unittest.TestCase):
     def test_index_is_single_html_document_with_inline_script(self):
@@ -57,7 +60,18 @@ class OfflineHygieneTest(unittest.TestCase):
             self.assertNotIn(token, HTML_TEXT)
 
     def test_only_url_token_is_svg_xml_namespace_not_a_network_dependency(self):
-        urls = re.findall(r'https?://[^\s\"\'<>]+', HTML_TEXT)
+        # Social preview tags name this repo's own public page and card. They
+        # are metadata for link unfurling, never fetched by the page, and they
+        # are the only tags allowed to hold a URL: each holds at most one, and
+        # any URL it holds must be this repo's own address.
+        social_tags = SOCIAL_META_RE.findall(HTML_TEXT)
+        self.assertGreater(len(social_tags), 0)
+        for tag in social_tags:
+            urls = re.findall(r'https?://[^\s\"\'<>]+', tag)
+            self.assertLessEqual(len(urls), 1, tag)
+            for url in urls:
+                self.assertRegex(url, OWN_URL_RE)
+        urls = re.findall(r'https?://[^\s\"\'<>]+', SOCIAL_META_RE.sub('', HTML_TEXT))
         self.assertEqual(['http://www.w3.org/2000/svg'], urls)
 
     def test_content_security_policy_disables_network_connections(self):
