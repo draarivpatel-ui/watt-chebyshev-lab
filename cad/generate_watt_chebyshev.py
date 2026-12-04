@@ -137,6 +137,20 @@ ASSEMBLY_POSES = {
 
 WATT_PLATE_CENTER = (70.0, 80.0)
 
+CANONICAL_FLOAT_DECIMAL_PLACES = 10
+CANONICAL_FLOAT_ZERO_THRESHOLD = 1.0e-12
+
+
+def canonical_float(value):
+    if not math.isfinite(value):
+        raise ValueError('non-finite float cannot be written to dimensions.json')
+    if abs(value) < CANONICAL_FLOAT_ZERO_THRESHOLD:
+        return 0.0
+    rounded = round(value, CANONICAL_FLOAT_DECIMAL_PLACES)
+    if rounded == 0.0:
+        return 0.0
+    return rounded
+
 
 def json_ready(value):
     if isinstance(value, dict):
@@ -144,9 +158,7 @@ def json_ready(value):
     if isinstance(value, (list, tuple)):
         return [json_ready(item) for item in value]
     if isinstance(value, float):
-        if not math.isfinite(value):
-            raise ValueError('non-finite float cannot be written to dimensions.json')
-        return value
+        return canonical_float(value)
     return value
 
 
@@ -619,6 +631,11 @@ def generate():
         },
         'kinematic_analyses': analyses,
         'collision_audits': audits,
+        'float_canonicalization': {
+            'decimal_places': CANONICAL_FLOAT_DECIMAL_PLACES,
+            'zero_threshold': '1e-12',
+            'policy': 'finite floats are rounded to ten decimal places; absolute values below 1e-12 are written as zero so metadata bytes do not depend on Python math-library last-bit noise',
+        },
         'z_tier_architecture': {
             'base_thickness_mm': kin.BASE_THICKNESS_MM,
             'base_to_tier0_gap_mm': kin.BASE_TO_TIER0_GAP_MM,

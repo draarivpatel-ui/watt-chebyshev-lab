@@ -46,10 +46,22 @@ class DocumentationHonestyTest(unittest.TestCase):
 
     def test_no_external_links_or_submission_instructions(self):
         combined = README + '\n' + WORKSHEET
-        self.assertNotIn('http://', combined)
-        self.assertNotIn('https://', combined)
+        public_portfolio_url = 'https://aariv.xyz/watt-chebyshev-lab/'
+        without_allowed_url = combined.replace(public_portfolio_url, '')
+        self.assertIn(public_portfolio_url, README)
+        self.assertIn(public_portfolio_url, WORKSHEET)
+        self.assertNotIn('http://', without_allowed_url)
+        self.assertNotIn('https://', without_allowed_url)
+        self.assertNotIn('aariv.xyz', without_allowed_url)
         self.assertIn('not submitted, not registered, not published', WORKSHEET)
         self.assertIn('separate manual user decision', WORKSHEET)
+
+    def test_public_portfolio_privacy_boundary_is_explicit(self):
+        for document in (README, WORKSHEET):
+            self.assertIn('public portfolio', document)
+            self.assertIn('metadata only', document)
+            self.assertIn('never fetched during offline use', document)
+            self.assertIn('contact details, location, school, schedule, or a personal image', document)
 
     def test_documented_metrics_match_generated_dimensions(self):
         analyses = DIMENSIONS['kinematic_analyses']
@@ -125,7 +137,7 @@ class RepositoryHygieneTest(unittest.TestCase):
         for path in list((ROOT / 'cad').glob('*.py')) + list((ROOT / 'tests').glob('test_*.py')):
             for match in re.finditer(r'^(?:from|import)\s+([A-Za-z_][A-Za-z0-9_]*)', path.read_text(encoding='utf-8'), re.MULTILINE):
                 module = match.group(1)
-                if module in {'mesh_core', 'linkage_math', 'tests'}:
+                if module in {'cad', 'mesh_core', 'linkage_math', 'tests'}:
                     continue
                 self.assertIn(module, allowed, path.name + ' imports ' + module)
 

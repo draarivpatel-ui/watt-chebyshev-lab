@@ -23,6 +23,7 @@ TIER_BOTTOM_Z_MM = (TIER0_BOTTOM_MM, 11.20, 17.00)
 LINK_BOSS_RADIUS_MM = 6.5
 MINIMUM_REQUIRED_CLEARANCE_MM = 0.30
 PIN_SHAFT_RADIUS_MM = 2.5
+PIN_CLEARANCE_TIE_TOLERANCE_MM = 1.0e-12
 FIXED_INPUT_SNAP_TIP_Z_MM = 10.80
 MOVING_JOINT_SNAP_TIP_Z_MM = 16.40
 TIER_ORDER = {
@@ -361,7 +362,7 @@ def analyze_positions(points, angles_deg):
     }
 
 
-def analyze_mechanism(mechanism_id, sample_count=721):
+def analyze_mechanism(mechanism_id, sample_count=1441):
     spec = MECHANISMS[mechanism_id]
     start = spec['straight_start_deg']
     end = spec['straight_end_deg']
@@ -507,7 +508,15 @@ def collision_audit(mechanism_id, sample_count):
             shaft_distance = point_segment_distance_2d(
                 fixed_output, link['start'], link['physical_end'])
             shaft_clearance = shaft_distance - (LINK_BOSS_RADIUS_MM + PIN_SHAFT_RADIUS_MM)
-            if shaft_clearance < fixed_output_pin_min_clearance:
+            clearance_is_better = shaft_clearance < fixed_output_pin_min_clearance - PIN_CLEARANCE_TIE_TOLERANCE_MM
+            clearance_is_tied = abs(shaft_clearance - fixed_output_pin_min_clearance) <= PIN_CLEARANCE_TIE_TOLERANCE_MM
+            if fixed_output_pin_closest is not None:
+                candidate_key = (theta, link_name)
+                current_key = (fixed_output_pin_closest['theta_deg'], fixed_output_pin_closest['link'])
+                clearance_is_canonical_tie = clearance_is_tied and candidate_key < current_key
+            else:
+                clearance_is_canonical_tie = False
+            if clearance_is_better or clearance_is_canonical_tie:
                 fixed_output_pin_min_clearance = shaft_clearance
                 fixed_output_pin_closest = {
                     'theta_deg': theta,

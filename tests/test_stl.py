@@ -9,6 +9,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from cad import generate_watt_chebyshev as generator
+
 ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / 'cad'
 GENERATOR = CAD / 'generate_watt_chebyshev.py'
@@ -266,6 +268,29 @@ class CadLayoutTest(unittest.TestCase):
         forbidden = ('/' + 'Users/', '\\' + 'Users\\', 'fleet/watt-chebyshev-lab')
         for token in forbidden:
             self.assertNotIn(token, text)
+
+    def test_dimensions_json_uses_canonical_float_policy(self):
+        text = (CAD / 'dimensions.json').read_text(encoding='ascii')
+        self.assertIn('"float_canonicalization"', text)
+        self.assertIn('"decimal_places": 10', text)
+        self.assertEqual(0.0, generator.canonical_float(-1.0e-13))
+        self.assertEqual(
+            generator.canonical_float(4.558039027185571),
+            generator.canonical_float(4.558039027185569),
+        )
+
+        def walk(value):
+            if isinstance(value, dict):
+                for item in value.values():
+                    walk(item)
+            elif isinstance(value, list):
+                for item in value:
+                    walk(item)
+            elif isinstance(value, float):
+                self.assertFalse(value == 0.0 and math.copysign(1.0, value) < 0.0)
+                self.assertEqual(generator.canonical_float(value), value)
+
+        walk(DIMENSIONS)
 
     def test_stl_regeneration_is_byte_deterministic(self):
         before = {filename: sha256(CAD / filename) for filename in STL_FILES}

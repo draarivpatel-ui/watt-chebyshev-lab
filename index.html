@@ -110,6 +110,7 @@
       <p class="eyebrow">side-by-side audit</p>
       <h2 id="compareTitle">Three-mechanism comparison</h2>
       <canvas id="comparisonCanvas" width="520" height="330" aria-label="comparison of deviation and velocity uniformity"></canvas>
+      <p class="note">Comparison rows use 1,441 endpoint-inclusive input samples, the same finite-difference audit count as <code>cad/dimensions.json</code>. Velocity variation is shown to four decimal places to match <code>README.md</code>.</p>
       <div class="table-scroll">
       <table aria-label="exact numerical comparison">
         <thead><tr><th>Mechanism</th><th>Max dev.</th><th>Stroke</th><th>Vel. var.</th></tr></thead>
@@ -148,6 +149,7 @@
 'use strict';
 
 var TAU = Math.PI * 2;
+var ANALYSIS_SAMPLE_COUNT = 1441;
 var MECHANISM_ORDER = ['watt', 'chebyshev_lambda', 'hoekens'];
 var COLORS = {
   input: '#246bfe',
@@ -216,7 +218,7 @@ function distance(a, b) { var dx = a.x - b.x; var dy = a.y - b.y; return Math.sq
 function midpoint(a, b) { return { x: (a.x+b.x)/2, y: (a.y+b.y)/2 }; }
 function fmt(value, digits) { return Number(value).toFixed(digits === undefined ? 3 : digits); }
 function fmtMm(value, digits) { return fmt(value, digits === undefined ? 3 : digits) + ' mm'; }
-function fmtPct(value) { return fmt(value, 2) + '%'; }
+function fmtPct(value, digits) { return fmt(value, digits === undefined ? 2 : digits) + '%'; }
 function xmlEscape(text) { return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 function circleIntersection(c0, r0, c1, r1, branch) {
@@ -380,7 +382,7 @@ function analyzePositions(samples) {
 
 function analyzeMechanism(id, count) {
   var spec = MECHANISMS[id];
-  return analyzePositions(sampleTracer(id, spec.straightStartDeg, spec.straightEndDeg, count || 721));
+  return analyzePositions(sampleTracer(id, spec.straightStartDeg, spec.straightEndDeg, count || ANALYSIS_SAMPLE_COUNT));
 }
 
 var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -402,7 +404,7 @@ function currentAnalysis() { return state.analyses[state.mechanism]; }
 
 function computeKinematicsCache() {
   MECHANISM_ORDER.forEach(function (id) {
-    state.analyses[id] = analyzeMechanism(id, 721);
+    state.analyses[id] = analyzeMechanism(id, ANALYSIS_SAMPLE_COUNT);
     var s = MECHANISMS[id];
     state.curves[id] = sampleTracer(id, s.animationStartDeg, s.animationEndDeg, id === 'watt' ? 500 : 1441);
   });
@@ -416,13 +418,13 @@ function updateComparisonTable() {
   var hoek = state.analyses.hoekens;
   setText('tableWattDeviation', fmtMm(watt.maxAbsDeviationMm, 4));
   setText('tableWattStroke', fmtMm(watt.strokeProjectionMm, 2));
-  setText('tableWattVelocity', fmtPct(watt.velocityVariationPct));
+  setText('tableWattVelocity', fmtPct(watt.velocityVariationPct, 4));
   setText('tableChebyshevDeviation', fmtMm(cheb.maxAbsDeviationMm, 4));
   setText('tableChebyshevStroke', fmtMm(cheb.strokeProjectionMm, 2));
-  setText('tableChebyshevVelocity', fmtPct(cheb.velocityVariationPct));
+  setText('tableChebyshevVelocity', fmtPct(cheb.velocityVariationPct, 4));
   setText('tableHoekensDeviation', fmtMm(hoek.maxAbsDeviationMm, 4));
   setText('tableHoekensStroke', fmtMm(hoek.strokeProjectionMm, 2));
-  setText('tableHoekensVelocity', fmtPct(hoek.velocityVariationPct));
+  setText('tableHoekensVelocity', fmtPct(hoek.velocityVariationPct, 4));
 }
 
 function configureMechanism(id, announce, preserveAngle) {

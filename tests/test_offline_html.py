@@ -112,6 +112,14 @@ class StudioFeatureTest(unittest.TestCase):
         for token in ('maxAbsDeviationMm', 'rmsDeviationMm', 'strokeProjectionMm', 'velocityVariationPct', 'velocityMinMmPerRad', 'velocityMaxMmPerRad'):
             self.assertIn(token, HTML_TEXT)
 
+    def test_comparison_uses_same_1441_sample_count_and_precision_as_python_audit(self):
+        self.assertIn('ANALYSIS_SAMPLE_COUNT = 1441', HTML_TEXT)
+        self.assertIn('analyzeMechanism(id, ANALYSIS_SAMPLE_COUNT)', HTML_TEXT)
+        self.assertIn('1,441 endpoint-inclusive input samples', HTML_TEXT)
+        self.assertNotIn('analyzeMechanism(id, 721)', HTML_TEXT)
+        for token in ('fmtPct(watt.velocityVariationPct, 4)', 'fmtPct(cheb.velocityVariationPct, 4)', 'fmtPct(hoek.velocityVariationPct, 4)'):
+            self.assertIn(token, HTML_TEXT)
+
     def test_judge_demo_has_30_seconds_cancel_and_replay(self):
         self.assertIn('Start 30 s judge demo', HTML_TEXT)
         self.assertIn('Cancel demo', HTML_TEXT)

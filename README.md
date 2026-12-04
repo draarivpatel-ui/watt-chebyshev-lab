@@ -12,7 +12,7 @@ The repository contains a parametric Python binary-STL generator, an OpenSCAD re
 
 **This is a CAD-render-only project snapshot.** It contains no photographs of a physical build and makes **no claim** that any part has been printed, assembled, measured, or validated on a physical printer. The generated geometry and mathematics are reproducibly audited; print fit, material strength, safety, surface finish, and real-world repeatability remain builder responsibilities.
 
-No personal information, network service, deployment step, registration step, or submission step is part of this repository.
+No private personal information, network service, deployment step, registration step, or submission step is part of this repository. The studio's social-preview metadata intentionally names the existing public portfolio project address `https://aariv.xyz/watt-chebyshev-lab/`. That public portfolio address is metadata only, is never fetched during offline use, and does not disclose contact details, location, school, schedule, or a personal image.
 
 ## Quick start
 
@@ -33,7 +33,7 @@ The HTML studio is a single file. It does not use a CDN, external font, analytic
 
 ## Exact kinematic models
 
-All lengths below are millimetres. Four-bar closure is computed by direct circle-circle intersection, not iterative optimization. Straight-line deviation is measured normal to the line through the endpoints of the explicitly disclosed audit window. Velocity uniformity is the geometric ratio `ds/dθ` in mm per radian of input angle, so it is independent of motor or hand speed.
+All lengths below are millimetres. Four-bar closure is computed by direct circle-circle intersection, not iterative optimization. Straight-line deviation is measured normal to the line through the endpoints of the explicitly disclosed audit window. Velocity uniformity is the geometric ratio `ds/dθ` in mm per radian of input angle, so it is independent of motor or hand speed. The comparison table uses 1,441 endpoint-inclusive input samples for every mechanism, matching the studio, `cad/dimensions.json`, and the deterministic test suite.
 
 | Mechanism | Defining dimensions | Disclosed straight-window | Max deviation | Stroke | Velocity variation |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -84,6 +84,8 @@ Input-to-coupler air gap: **2.60 mm**. Coupler-to-output air gap: **2.80 mm**. B
 - Hoekens crank `0°…360°` (1441 samples).
 
 The audit records intentional horizontal overlaps at coaxial pivots and conservative unconnected crossings; they are separated vertically by the tier system. It also sweeps the slender 5 mm fixed-output shaft against unconnected input/coupler capsules. Exact tracer points are the coupler bore centers; no protruding tracer pin is part of the swept assembly. See `cad/dimensions.json` for exact counters.
+
+`cad/dimensions.json` is canonicalized for byte reproducibility across supported Python versions. Finite floating-point values are rounded to ten decimal places, and absolute numerical noise below `1e-12` is written as zero; STL bytes are separately verified by hash.
 
 ## Generated STL artifacts
 

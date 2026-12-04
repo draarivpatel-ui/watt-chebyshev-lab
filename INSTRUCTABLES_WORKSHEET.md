@@ -41,9 +41,11 @@ The project is explicitly driven by mathematical geometry rather than decorative
 - no claim of successful printing;
 - no claim of measured physical straightness;
 - no claim about PLA/PETG/ABS strength or fit;
-- no personal identifying information;
+- no private personal identifying information, contact details, location, school, schedule, or personal image;
 - no hardcoded local machine paths;
 - no submission or publication step.
+
+The studio's social-preview metadata intentionally names the existing public portfolio project address `https://aariv.xyz/watt-chebyshev-lab/`. That public portfolio address is metadata only, is never fetched during offline use, and does not disclose contact details, location, school, schedule, or a personal image.
 
 ## 5. Mathematical core to explain in the future article
 
@@ -76,6 +78,8 @@ Use the velocity-oriented teaching ratio set scaled by 10 mm:
 The same `90°…270°` crank audit window is used. The article should explain that this is a Hoekens variant and that classic lambda/Hoekens mechanisms are historically related; it should not present them as magically unrelated.
 
 ## 6. Current computed comparison numbers
+
+These are the 1,441 endpoint-inclusive input-sample finite-difference audit figures used by the README, the studio, `cad/dimensions.json`, and the deterministic test suite.
 
 | Mechanism | Window | Max deviation | Stroke | Velocity variation |
 | --- | --- | ---: | ---: | ---: |
