@@ -1,0 +1,2604 @@
+{
+  "assembly_previews": {
+    "chebyshev_lambda": {
+      "baseplate": {
+        "bore_polygon_effective_diameter_note": "64-sided bore circumradius compensated so flats are tangent to the ideal bore circle",
+        "height_mm": 110.0,
+        "hole_ids": [
+          "C1_input",
+          "C2_output",
+          "D1_datum",
+          "D2_datum",
+          "D3_datum",
+          "D4_datum",
+          "H1_input",
+          "H2_output",
+          "W1_input",
+          "W2_output"
+        ],
+        "ideal_bore_diameter_mm": 5.64,
+        "index_grooves": [
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              20.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              30.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              40.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              50.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              60.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              70.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              80.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              90.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_07",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              100.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_08",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              110.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_09",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              120.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_10",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              130.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_11",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              20.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              30.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              40.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              50.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              60.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              70.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              80.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              90.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_07",
+            "width_mm": 0.8
+          }
+        ],
+        "index_hole_validation": {
+          "closest_pair": [
+            "C1_input",
+            "W1_input"
+          ],
+          "minimum_bore_edge_gap_mm": 4.558039027185571
+        },
+        "pivot_hole_count": 10,
+        "pivot_holes_mm": {
+          "C1_input": [
+            42.0,
+            60.0
+          ],
+          "C2_output": [
+            62.0,
+            60.0
+          ],
+          "D1_datum": [
+            12.0,
+            12.0
+          ],
+          "D2_datum": [
+            138.0,
+            12.0
+          ],
+          "D3_datum": [
+            12.0,
+            98.0
+          ],
+          "D4_datum": [
+            138.0,
+            98.0
+          ],
+          "H1_input": [
+            42.0,
+            47.0
+          ],
+          "H2_output": [
+            65.0,
+            47.0
+          ],
+          "W1_input": [
+            40.0,
+            70.0
+          ],
+          "W2_output": [
+            100.0,
+            90.0
+          ]
+        },
+        "planar_material_area_mm2": 16207.27290527113,
+        "surface_triangles": 1524,
+        "thickness_mm": 4.0,
+        "top_material_area_outside_grooves_mm2": 16111.272905271127,
+        "width_mm": 150.0
+      },
+      "link_layout": [
+        {
+          "kinematic_end_joint_mm": [
+            34.33955556881022,
+            66.42787609686539
+          ],
+          "mesh_spec": "chebyshev_crank",
+          "part": "input",
+          "physical_centerline_length_mm": 9.999999999999998,
+          "physical_end_mm": [
+            34.33955556881022,
+            66.42787609686539
+          ],
+          "start_joint_mm": [
+            42.0,
+            60.0
+          ],
+          "tier": 0,
+          "z_bottom_mm": 5.6000000000000005,
+          "z_top_mm": 8.600000000000001
+        },
+        {
+          "kinematic_end_joint_mm": [
+            52.827360728174774,
+            83.25645477687796
+          ],
+          "mesh_spec": "chebyshev_coupler",
+          "part": "coupler",
+          "physical_centerline_length_mm": 50.000000000000014,
+          "physical_end_mm": [
+            71.31516588753934,
+            100.08503345689053
+          ],
+          "start_joint_mm": [
+            34.33955556881022,
+            66.42787609686539
+          ],
+          "tier": 1,
+          "z_bottom_mm": 11.2,
+          "z_top_mm": 14.2
+        },
+        {
+          "kinematic_end_joint_mm": [
+            52.827360728174774,
+            83.25645477687796
+          ],
+          "mesh_spec": "chebyshev_rocker",
+          "part": "output",
+          "physical_centerline_length_mm": 25.0,
+          "physical_end_mm": [
+            52.827360728174774,
+            83.25645477687796
+          ],
+          "start_joint_mm": [
+            62.0,
+            60.0
+          ],
+          "tier": 2,
+          "z_bottom_mm": 17.0,
+          "z_top_mm": 20.0
+        }
+      ],
+      "mechanism": "chebyshev_lambda",
+      "mesh_geometry": {
+        "chebyshev_coupler": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 50.0,
+          "hole_count": 3,
+          "hole_positions_mm": [
+            0.0,
+            25.0,
+            50.0
+          ],
+          "planar_material_area_mm2": 707.5093125850776,
+          "planar_points": 258,
+          "role": "Chebyshev lambda 2.5a coupler plus 2.5a collinear tracer extension",
+          "spec": "chebyshev_coupler",
+          "surface_triangles": 262,
+          "thickness_mm": 3.0
+        },
+        "chebyshev_crank": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 10.0,
+          "hole_count": 2,
+          "hole_positions_mm": [
+            0.0,
+            10.0
+          ],
+          "planar_material_area_mm2": 212.5125996319069,
+          "planar_points": 194,
+          "role": "Chebyshev lambda 1a input crank",
+          "spec": "chebyshev_crank",
+          "surface_triangles": 196,
+          "thickness_mm": 3.0
+        },
+        "chebyshev_rocker": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 25.0,
+          "hole_count": 2,
+          "hole_positions_mm": [
+            0.0,
+            25.0
+          ],
+          "planar_material_area_mm2": 407.5125996319068,
+          "planar_points": 194,
+          "role": "Chebyshev lambda 2.5a output rocker",
+          "spec": "chebyshev_rocker",
+          "surface_triangles": 196,
+          "thickness_mm": 3.0
+        }
+      },
+      "preview_theta_deg": 140.0,
+      "printability_note": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "tracer_point_mm": [
+        71.31516588753934,
+        100.08503345689053
+      ]
+    },
+    "hoekens": {
+      "baseplate": {
+        "bore_polygon_effective_diameter_note": "64-sided bore circumradius compensated so flats are tangent to the ideal bore circle",
+        "height_mm": 110.0,
+        "hole_ids": [
+          "C1_input",
+          "C2_output",
+          "D1_datum",
+          "D2_datum",
+          "D3_datum",
+          "D4_datum",
+          "H1_input",
+          "H2_output",
+          "W1_input",
+          "W2_output"
+        ],
+        "ideal_bore_diameter_mm": 5.64,
+        "index_grooves": [
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              20.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              30.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              40.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              50.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              60.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              70.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              80.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              90.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_07",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              100.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_08",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              110.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_09",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              120.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_10",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              130.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_11",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              20.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              30.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              40.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              50.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              60.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              70.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              80.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              90.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_07",
+            "width_mm": 0.8
+          }
+        ],
+        "index_hole_validation": {
+          "closest_pair": [
+            "C1_input",
+            "W1_input"
+          ],
+          "minimum_bore_edge_gap_mm": 4.558039027185571
+        },
+        "pivot_hole_count": 10,
+        "pivot_holes_mm": {
+          "C1_input": [
+            42.0,
+            60.0
+          ],
+          "C2_output": [
+            62.0,
+            60.0
+          ],
+          "D1_datum": [
+            12.0,
+            12.0
+          ],
+          "D2_datum": [
+            138.0,
+            12.0
+          ],
+          "D3_datum": [
+            12.0,
+            98.0
+          ],
+          "D4_datum": [
+            138.0,
+            98.0
+          ],
+          "H1_input": [
+            42.0,
+            47.0
+          ],
+          "H2_output": [
+            65.0,
+            47.0
+          ],
+          "W1_input": [
+            40.0,
+            70.0
+          ],
+          "W2_output": [
+            100.0,
+            90.0
+          ]
+        },
+        "planar_material_area_mm2": 16207.27290527113,
+        "surface_triangles": 1524,
+        "thickness_mm": 4.0,
+        "top_material_area_outside_grooves_mm2": 16111.272905271127,
+        "width_mm": 150.0
+      },
+      "link_layout": [
+        {
+          "kinematic_end_joint_mm": [
+            33.57351112569124,
+            54.07066370655193
+          ],
+          "mesh_spec": "hoekens_crank",
+          "part": "input",
+          "physical_centerline_length_mm": 11.000000000000002,
+          "physical_end_mm": [
+            33.57351112569124,
+            54.07066370655193
+          ],
+          "start_joint_mm": [
+            42.0,
+            47.0
+          ],
+          "tier": 0,
+          "z_bottom_mm": 5.6000000000000005,
+          "z_top_mm": 8.600000000000001
+        },
+        {
+          "kinematic_end_joint_mm": [
+            54.314272717363245,
+            72.88078886821484
+          ],
+          "mesh_spec": "hoekens_coupler",
+          "part": "coupler",
+          "physical_centerline_length_mm": 56.5,
+          "physical_end_mm": [
+            75.42540505174367,
+            92.02680912205028
+          ],
+          "start_joint_mm": [
+            33.57351112569124,
+            54.07066370655193
+          ],
+          "tier": 1,
+          "z_bottom_mm": 11.2,
+          "z_top_mm": 14.2
+        },
+        {
+          "kinematic_end_joint_mm": [
+            54.314272717363245,
+            72.88078886821484
+          ],
+          "mesh_spec": "hoekens_rocker",
+          "part": "output",
+          "physical_centerline_length_mm": 28.000000000000007,
+          "physical_end_mm": [
+            54.314272717363245,
+            72.88078886821484
+          ],
+          "start_joint_mm": [
+            65.0,
+            47.0
+          ],
+          "tier": 2,
+          "z_bottom_mm": 17.0,
+          "z_top_mm": 20.0
+        }
+      ],
+      "mechanism": "hoekens",
+      "mesh_geometry": {
+        "hoekens_coupler": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 56.5,
+          "hole_count": 3,
+          "hole_positions_mm": [
+            0.0,
+            28.0,
+            56.5
+          ],
+          "planar_material_area_mm2": 792.0093125850776,
+          "planar_points": 258,
+          "role": "Hoekens coupler plus collinear tracer extension to rp=56.5 mm",
+          "spec": "hoekens_coupler",
+          "surface_triangles": 262,
+          "thickness_mm": 3.0
+        },
+        "hoekens_crank": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 11.0,
+          "hole_count": 2,
+          "hole_positions_mm": [
+            0.0,
+            11.0
+          ],
+          "planar_material_area_mm2": 225.51259963190694,
+          "planar_points": 194,
+          "role": "Hoekens velocity-variant input crank",
+          "spec": "hoekens_crank",
+          "surface_triangles": 196,
+          "thickness_mm": 3.0
+        },
+        "hoekens_rocker": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 28.0,
+          "hole_count": 2,
+          "hole_positions_mm": [
+            0.0,
+            28.0
+          ],
+          "planar_material_area_mm2": 446.51259963190694,
+          "planar_points": 194,
+          "role": "Hoekens output rocker",
+          "spec": "hoekens_rocker",
+          "surface_triangles": 196,
+          "thickness_mm": 3.0
+        }
+      },
+      "preview_theta_deg": 140.0,
+      "printability_note": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "tracer_point_mm": [
+        75.42540505174367,
+        92.02680912205028
+      ]
+    },
+    "watt": {
+      "baseplate": {
+        "bore_polygon_effective_diameter_note": "64-sided bore circumradius compensated so flats are tangent to the ideal bore circle",
+        "height_mm": 110.0,
+        "hole_ids": [
+          "C1_input",
+          "C2_output",
+          "D1_datum",
+          "D2_datum",
+          "D3_datum",
+          "D4_datum",
+          "H1_input",
+          "H2_output",
+          "W1_input",
+          "W2_output"
+        ],
+        "ideal_bore_diameter_mm": 5.64,
+        "index_grooves": [
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              20.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              30.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              40.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              50.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              60.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              70.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              80.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              90.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_07",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              100.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_08",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              110.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_09",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              120.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_10",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              130.0,
+              11.0
+            ],
+            "depth_mm": 0.35,
+            "id": "x_tick_11",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              20.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_00",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              30.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_01",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              40.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_02",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              50.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_03",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              60.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_04",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              70.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_05",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              80.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_06",
+            "width_mm": 0.8
+          },
+          {
+            "anti_degeneracy_skew_mm": 0.013,
+            "center_mm": [
+              11.0,
+              90.0
+            ],
+            "depth_mm": 0.35,
+            "id": "y_tick_07",
+            "width_mm": 0.8
+          }
+        ],
+        "index_hole_validation": {
+          "closest_pair": [
+            "C1_input",
+            "W1_input"
+          ],
+          "minimum_bore_edge_gap_mm": 4.558039027185571
+        },
+        "pivot_hole_count": 10,
+        "pivot_holes_mm": {
+          "C1_input": [
+            42.0,
+            60.0
+          ],
+          "C2_output": [
+            62.0,
+            60.0
+          ],
+          "D1_datum": [
+            12.0,
+            12.0
+          ],
+          "D2_datum": [
+            138.0,
+            12.0
+          ],
+          "D3_datum": [
+            12.0,
+            98.0
+          ],
+          "D4_datum": [
+            138.0,
+            98.0
+          ],
+          "H1_input": [
+            42.0,
+            47.0
+          ],
+          "H2_output": [
+            65.0,
+            47.0
+          ],
+          "W1_input": [
+            40.0,
+            70.0
+          ],
+          "W2_output": [
+            100.0,
+            90.0
+          ]
+        },
+        "planar_material_area_mm2": 16207.27290527113,
+        "surface_triangles": 1524,
+        "thickness_mm": 4.0,
+        "top_material_area_outside_grooves_mm2": 16111.272905271127,
+        "width_mm": 150.0
+      },
+      "link_layout": [
+        {
+          "kinematic_end_joint_mm": [
+            68.53169548885461,
+            79.27050983124842
+          ],
+          "mesh_spec": "watt_outer_bar",
+          "part": "input",
+          "physical_centerline_length_mm": 30.0,
+          "physical_end_mm": [
+            68.53169548885461,
+            79.27050983124842
+          ],
+          "start_joint_mm": [
+            40.0,
+            70.0
+          ],
+          "tier": 0,
+          "z_bottom_mm": 5.6000000000000005,
+          "z_top_mm": 8.600000000000001
+        },
+        {
+          "kinematic_end_joint_mm": [
+            71.40186843192788,
+            99.06349109423279
+          ],
+          "mesh_spec": "watt_coupler",
+          "part": "coupler",
+          "physical_centerline_length_mm": 20.000000000000004,
+          "physical_end_mm": [
+            71.40186843192788,
+            99.06349109423279
+          ],
+          "start_joint_mm": [
+            68.53169548885461,
+            79.27050983124842
+          ],
+          "tier": 1,
+          "z_bottom_mm": 11.2,
+          "z_top_mm": 14.2
+        },
+        {
+          "kinematic_end_joint_mm": [
+            71.40186843192788,
+            99.06349109423279
+          ],
+          "mesh_spec": "watt_outer_bar",
+          "part": "output",
+          "physical_centerline_length_mm": 30.000000000000007,
+          "physical_end_mm": [
+            71.40186843192788,
+            99.06349109423279
+          ],
+          "start_joint_mm": [
+            100.0,
+            90.0
+          ],
+          "tier": 2,
+          "z_bottom_mm": 17.0,
+          "z_top_mm": 20.0
+        }
+      ],
+      "mechanism": "watt",
+      "mesh_geometry": {
+        "watt_coupler": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 20.0,
+          "hole_count": 3,
+          "hole_positions_mm": [
+            0.0,
+            10.0,
+            20.0
+          ],
+          "planar_material_area_mm2": 317.5093125850774,
+          "planar_points": 258,
+          "role": "Watt coupler with exact midpoint tracer bore",
+          "spec": "watt_coupler",
+          "surface_triangles": 262,
+          "thickness_mm": 3.0
+        },
+        "watt_outer_bar": {
+          "boss_radius_mm": 6.5,
+          "center_distance_total_mm": 30.0,
+          "hole_count": 2,
+          "hole_positions_mm": [
+            0.0,
+            30.0
+          ],
+          "planar_material_area_mm2": 472.5125996319071,
+          "planar_points": 194,
+          "role": "Watt outer rocker; print two copies",
+          "spec": "watt_outer_bar",
+          "surface_triangles": 196,
+          "thickness_mm": 3.0
+        }
+      },
+      "preview_theta_deg": 18.0,
+      "printability_note": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "tracer_point_mm": [
+        69.96678196039124,
+        89.1670004627406
+      ]
+    }
+  },
+  "baseplate": {
+    "bore_polygon_effective_diameter_note": "64-sided bore circumradius compensated so flats are tangent to the ideal bore circle",
+    "height_mm": 110.0,
+    "hole_ids": [
+      "C1_input",
+      "C2_output",
+      "D1_datum",
+      "D2_datum",
+      "D3_datum",
+      "D4_datum",
+      "H1_input",
+      "H2_output",
+      "W1_input",
+      "W2_output"
+    ],
+    "ideal_bore_diameter_mm": 5.64,
+    "index_grooves": [
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          20.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_00",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          30.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_01",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          40.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_02",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          50.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_03",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          60.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_04",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          70.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_05",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          80.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_06",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          90.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_07",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          100.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_08",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          110.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_09",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          120.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_10",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          130.0,
+          11.0
+        ],
+        "depth_mm": 0.35,
+        "id": "x_tick_11",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          20.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_00",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          30.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_01",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          40.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_02",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          50.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_03",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          60.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_04",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          70.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_05",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          80.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_06",
+        "width_mm": 0.8
+      },
+      {
+        "anti_degeneracy_skew_mm": 0.013,
+        "center_mm": [
+          11.0,
+          90.0
+        ],
+        "depth_mm": 0.35,
+        "id": "y_tick_07",
+        "width_mm": 0.8
+      }
+    ],
+    "index_hole_validation": {
+      "closest_pair": [
+        "C1_input",
+        "W1_input"
+      ],
+      "minimum_bore_edge_gap_mm": 4.558039027185571
+    },
+    "pivot_hole_count": 10,
+    "pivot_holes_mm": {
+      "C1_input": [
+        42.0,
+        60.0
+      ],
+      "C2_output": [
+        62.0,
+        60.0
+      ],
+      "D1_datum": [
+        12.0,
+        12.0
+      ],
+      "D2_datum": [
+        138.0,
+        12.0
+      ],
+      "D3_datum": [
+        12.0,
+        98.0
+      ],
+      "D4_datum": [
+        138.0,
+        98.0
+      ],
+      "H1_input": [
+        42.0,
+        47.0
+      ],
+      "H2_output": [
+        65.0,
+        47.0
+      ],
+      "W1_input": [
+        40.0,
+        70.0
+      ],
+      "W2_output": [
+        100.0,
+        90.0
+      ]
+    },
+    "planar_material_area_mm2": 16207.27290527113,
+    "surface_triangles": 1524,
+    "thickness_mm": 4.0,
+    "top_material_area_outside_grooves_mm2": 16111.272905271127,
+    "width_mm": 150.0
+  },
+  "collision_audits": {
+    "chebyshev_lambda": {
+      "base_to_lowest_link_air_gap_mm": 1.6,
+      "collision_violation_examples": [],
+      "collision_violations": 0,
+      "connected_overlap_pair_samples": 2882,
+      "link_thickness_mm": 3.0,
+      "max_closure_error_mm": 1.0658141036401503e-14,
+      "maximum_horizontal_overlap_mm": 13.0,
+      "mechanism": "chebyshev_lambda",
+      "minimum_clearance_lower_bound_mm": 2.599999999999998,
+      "minimum_horizontal_clearance_mm": -13.0,
+      "minimum_required_clearance_mm": 0.3,
+      "minimum_vertical_gap_mm": 2.599999999999998,
+      "model": "conservative capsules to physical tracer ends; pivot bores treated as solid",
+      "pair_sample_count": 4323,
+      "pin_stack_model": {
+        "fixed_input_snap_tip_z_mm": 10.8,
+        "fixed_input_tip_to_coupler_air_gap_mm": 0.3999999999999986,
+        "fixed_output_shaft_closest": {
+          "centerline_distance_mm": 9.79795897113271,
+          "link": "coupler",
+          "theta_deg": 360.0
+        },
+        "fixed_output_shaft_min_unconnected_clearance_mm": 0.7979589711327097,
+        "fixed_output_shaft_radius_mm": 2.5,
+        "moving_joint_snap_tip_z_mm": 16.4,
+        "moving_joint_tip_to_output_air_gap_mm": 0.6000000000000014
+      },
+      "sample_count": 1441,
+      "theta_max_deg": 360.0,
+      "theta_min_deg": 0.0,
+      "tier0_bottom_z_mm": 5.6000000000000005,
+      "tier_air_gaps_mm": [
+        2.599999999999998,
+        2.8000000000000007
+      ],
+      "tier_bottom_z_mm": [
+        5.6000000000000005,
+        11.2,
+        17.0
+      ],
+      "tier_order": {
+        "coupler": 1,
+        "input": 0,
+        "output": 2
+      },
+      "top_z_mm": 20.0,
+      "unconnected_overlap_pair_samples": 597
+    },
+    "hoekens": {
+      "base_to_lowest_link_air_gap_mm": 1.6,
+      "collision_violation_examples": [],
+      "collision_violations": 0,
+      "connected_overlap_pair_samples": 2882,
+      "link_thickness_mm": 3.0,
+      "max_closure_error_mm": 1.4210854715202004e-14,
+      "maximum_horizontal_overlap_mm": 13.0,
+      "mechanism": "hoekens",
+      "minimum_clearance_lower_bound_mm": 2.599999999999998,
+      "minimum_horizontal_clearance_mm": -13.0,
+      "minimum_required_clearance_mm": 0.3,
+      "minimum_vertical_gap_mm": 2.599999999999998,
+      "model": "conservative capsules to physical tracer ends; pivot bores treated as solid",
+      "pair_sample_count": 4323,
+      "pin_stack_model": {
+        "fixed_input_snap_tip_z_mm": 10.8,
+        "fixed_input_tip_to_coupler_air_gap_mm": 0.3999999999999986,
+        "fixed_output_shaft_closest": {
+          "centerline_distance_mm": 11.721252283866292,
+          "link": "coupler",
+          "theta_deg": 360.0
+        },
+        "fixed_output_shaft_min_unconnected_clearance_mm": 2.721252283866292,
+        "fixed_output_shaft_radius_mm": 2.5,
+        "moving_joint_snap_tip_z_mm": 16.4,
+        "moving_joint_tip_to_output_air_gap_mm": 0.6000000000000014
+      },
+      "sample_count": 1441,
+      "theta_max_deg": 360.0,
+      "theta_min_deg": 0.0,
+      "tier0_bottom_z_mm": 5.6000000000000005,
+      "tier_air_gaps_mm": [
+        2.599999999999998,
+        2.8000000000000007
+      ],
+      "tier_bottom_z_mm": [
+        5.6000000000000005,
+        11.2,
+        17.0
+      ],
+      "tier_order": {
+        "coupler": 1,
+        "input": 0,
+        "output": 2
+      },
+      "top_z_mm": 20.0,
+      "unconnected_overlap_pair_samples": 174
+    },
+    "watt": {
+      "base_to_lowest_link_air_gap_mm": 1.6,
+      "collision_violation_examples": [],
+      "collision_violations": 0,
+      "connected_overlap_pair_samples": 1982,
+      "link_thickness_mm": 3.0,
+      "max_closure_error_mm": 1.4210854715202004e-14,
+      "maximum_horizontal_overlap_mm": 13.0,
+      "mechanism": "watt",
+      "minimum_clearance_lower_bound_mm": 2.599999999999998,
+      "minimum_horizontal_clearance_mm": -13.0,
+      "minimum_required_clearance_mm": 0.3,
+      "minimum_vertical_gap_mm": 2.599999999999998,
+      "model": "conservative capsules to physical tracer ends; pivot bores treated as solid",
+      "pair_sample_count": 2973,
+      "pin_stack_model": {
+        "fixed_input_snap_tip_z_mm": 10.8,
+        "fixed_input_tip_to_coupler_air_gap_mm": 0.3999999999999986,
+        "fixed_output_shaft_closest": {
+          "centerline_distance_mm": 29.602356945818947,
+          "link": "coupler",
+          "theta_deg": 18.4
+        },
+        "fixed_output_shaft_min_unconnected_clearance_mm": 20.602356945818947,
+        "fixed_output_shaft_radius_mm": 2.5,
+        "moving_joint_snap_tip_z_mm": 16.4,
+        "moving_joint_tip_to_output_air_gap_mm": 0.6000000000000014
+      },
+      "sample_count": 991,
+      "theta_max_deg": 68.0,
+      "theta_min_deg": -31.0,
+      "tier0_bottom_z_mm": 5.6000000000000005,
+      "tier_air_gaps_mm": [
+        2.599999999999998,
+        2.8000000000000007
+      ],
+      "tier_bottom_z_mm": [
+        5.6000000000000005,
+        11.2,
+        17.0
+      ],
+      "tier_order": {
+        "coupler": 1,
+        "input": 0,
+        "output": 2
+      },
+      "top_z_mm": 20.0,
+      "unconnected_overlap_pair_samples": 0
+    }
+  },
+  "design_intent": "CAD-only parametric bench kit for comparing approximate straight-line linkages; no physical print result is claimed",
+  "kinematic_analyses": {
+    "chebyshev_lambda": {
+      "endpoint_distance_mm": 39.99999999999999,
+      "endpoint_end_mm": [
+        5.3896838775215305e-15,
+        39.99999999999999
+      ],
+      "endpoint_start_mm": [
+        40.0,
+        40.0
+      ],
+      "input_end_deg": 270.0,
+      "input_start_deg": 90.0,
+      "line_angle_deg": -180.0,
+      "max_abs_deviation_mm": 0.09753697748493408,
+      "max_closure_error_mm": 1.0658141036401503e-14,
+      "max_signed_deviation_mm": 0.0,
+      "mechanism": "chebyshev_lambda",
+      "min_signed_deviation_mm": -0.09753697748493408,
+      "projection_monotonic": true,
+      "ratio_note": "canonical 1:2:2.5:2.5 lambda proportions; tracer extension ratio AP/AB = 2",
+      "rms_deviation_mm": 0.06080140804010476,
+      "sample_count": 1441,
+      "stroke_projection_mm": 39.99999999999999,
+      "unit_axis_mm": [
+        -1.0,
+        -1.7763568394002508e-16
+      ],
+      "unit_normal_mm": [
+        1.7763568394002508e-16,
+        -1.0
+      ],
+      "velocity_max_mm_per_rad": 13.358800516944784,
+      "velocity_mean_mm_per_rad": 12.734287450350946,
+      "velocity_min_mm_per_rad": 10.019577621449058,
+      "velocity_variation_pct": 26.222298723150782
+    },
+    "hoekens": {
+      "endpoint_distance_mm": 43.40916498155204,
+      "endpoint_end_mm": [
+        1.5009968654155974,
+        45.48005850218299
+      ],
+      "endpoint_start_mm": [
+        44.90971742029869,
+        45.28362993075441
+      ],
+      "input_end_deg": 270.0,
+      "input_start_deg": 90.0,
+      "line_angle_deg": 179.74073294126137,
+      "max_abs_deviation_mm": 0.48741593512063086,
+      "max_closure_error_mm": 1.0658141036401503e-14,
+      "max_signed_deviation_mm": 0.48741593512063086,
+      "mechanism": "hoekens",
+      "min_signed_deviation_mm": -0.0,
+      "projection_monotonic": true,
+      "ratio_note": "UC Davis teaching ratios 2.3:1.1:2.8:2.8 with rp = 5.65; distinct velocity-oriented Hoekens variant",
+      "rms_deviation_mm": 0.305079359817091,
+      "sample_count": 1441,
+      "stroke_projection_mm": 43.40916498155204,
+      "unit_axis_mm": [
+        -0.999989761916196,
+        0.004525048374279061
+      ],
+      "unit_normal_mm": [
+        -0.004525048374279061,
+        -0.999989761916196
+      ],
+      "velocity_max_mm_per_rad": 14.593233501394236,
+      "velocity_mean_mm_per_rad": 13.819755072842376,
+      "velocity_min_mm_per_rad": 10.578446007355534,
+      "velocity_variation_pct": 29.051075600668806
+    },
+    "watt": {
+      "endpoint_distance_mm": 20.543942399929225,
+      "endpoint_end_mm": [
+        -0.05544944836439569,
+        10.10561745488339
+      ],
+      "endpoint_start_mm": [
+        0.06582431841128145,
+        -10.437966993919643
+      ],
+      "input_end_deg": 20.0,
+      "input_start_deg": -20.0,
+      "line_angle_deg": 90.33822696846212,
+      "max_abs_deviation_mm": 0.03728875076448414,
+      "max_closure_error_mm": 1.0658141036401503e-14,
+      "max_signed_deviation_mm": 0.03728875076448414,
+      "mechanism": "watt",
+      "min_signed_deviation_mm": -0.02887592495291763,
+      "projection_monotonic": true,
+      "ratio_note": "classic symmetric Watt midpoint construction: coupler half-length a=10 mm, outer bars b=30 mm",
+      "rms_deviation_mm": 0.023359476822189175,
+      "sample_count": 1441,
+      "stroke_projection_mm": 20.54394239992922,
+      "unit_axis_mm": [
+        -0.00590313993365241,
+        0.9999825763176694
+      ],
+      "unit_normal_mm": [
+        -0.9999825763176694,
+        -0.00590313993365241
+      ],
+      "velocity_max_mm_per_rad": 30.34356637828638,
+      "velocity_mean_mm_per_rad": 29.427724132586615,
+      "velocity_min_mm_per_rad": 26.5152706661135,
+      "velocity_variation_pct": 13.009146391764755
+    }
+  },
+  "kinematic_models": {
+    "chebyshev_lambda": {
+      "animation_end_deg": 360.0,
+      "animation_start_deg": 0.0,
+      "branch": 1,
+      "collision_end_deg": 360.0,
+      "collision_start_deg": 0.0,
+      "coupler_beta_rad": 0.0,
+      "coupler_mm": 25.0,
+      "coupler_point_mm": 50.0,
+      "crank_mm": 10.0,
+      "display_name": "Chebyshev lambda linkage",
+      "ground_mm": 20.0,
+      "id": "chebyshev_lambda",
+      "ratio_note": "canonical 1:2:2.5:2.5 lambda proportions; tracer extension ratio AP/AB = 2",
+      "rocker_mm": 25.0,
+      "straight_end_deg": 270.0,
+      "straight_start_deg": 90.0
+    },
+    "hoekens": {
+      "animation_end_deg": 360.0,
+      "animation_start_deg": 0.0,
+      "branch": 1,
+      "collision_end_deg": 360.0,
+      "collision_start_deg": 0.0,
+      "coupler_beta_rad": 0.0,
+      "coupler_mm": 28.0,
+      "coupler_point_mm": 56.5,
+      "crank_mm": 11.0,
+      "display_name": "Hoekens velocity-oriented linkage",
+      "ground_mm": 23.0,
+      "id": "hoekens",
+      "ratio_note": "UC Davis teaching ratios 2.3:1.1:2.8:2.8 with rp = 5.65; distinct velocity-oriented Hoekens variant",
+      "rocker_mm": 28.0,
+      "straight_end_deg": 270.0,
+      "straight_start_deg": 90.0
+    },
+    "watt": {
+      "animation_end_deg": 68.0,
+      "animation_start_deg": -31.0,
+      "branch": 1,
+      "collision_end_deg": 68.0,
+      "collision_start_deg": -31.0,
+      "coupler_half_mm": 10.0,
+      "coupler_mm": 20.0,
+      "display_name": "Watt midpoint linkage",
+      "id": "watt",
+      "outer_bar_mm": 30.0,
+      "ratio_note": "classic symmetric Watt midpoint construction: coupler half-length a=10 mm, outer bars b=30 mm",
+      "straight_end_deg": 20.0,
+      "straight_start_deg": -20.0
+    }
+  },
+  "link_print_plate": {
+    "layout": [
+      {
+        "hole_centers_mm": [
+          [
+            12.0,
+            14.0
+          ],
+          [
+            42.0,
+            14.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          30.0
+        ],
+        "part": "watt_outer_bar_copy_1",
+        "role": "Watt outer rocker; print two copies",
+        "rotation_deg": 0.0,
+        "spec": "watt_outer_bar",
+        "thickness_mm": 3.0,
+        "total_length_mm": 30.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            84.0,
+            14.0
+          ],
+          [
+            114.0,
+            14.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          30.0
+        ],
+        "part": "watt_outer_bar_copy_2",
+        "role": "Watt outer rocker; print two copies",
+        "rotation_deg": 0.0,
+        "spec": "watt_outer_bar",
+        "thickness_mm": 3.0,
+        "total_length_mm": 30.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            12.0,
+            32.0
+          ],
+          [
+            22.0,
+            32.0
+          ],
+          [
+            32.0,
+            32.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "part": "watt_coupler",
+        "role": "Watt coupler with exact midpoint tracer bore",
+        "rotation_deg": 0.0,
+        "spec": "watt_coupler",
+        "thickness_mm": 3.0,
+        "total_length_mm": 20.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            84.0,
+            32.0
+          ],
+          [
+            94.0,
+            32.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          10.0
+        ],
+        "part": "chebyshev_crank",
+        "role": "Chebyshev lambda 1a input crank",
+        "rotation_deg": 0.0,
+        "spec": "chebyshev_crank",
+        "thickness_mm": 3.0,
+        "total_length_mm": 10.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            12.0,
+            50.0
+          ],
+          [
+            37.0,
+            50.0
+          ],
+          [
+            62.0,
+            50.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          25.0,
+          50.0
+        ],
+        "part": "chebyshev_coupler",
+        "role": "Chebyshev lambda 2.5a coupler plus 2.5a collinear tracer extension",
+        "rotation_deg": 0.0,
+        "spec": "chebyshev_coupler",
+        "thickness_mm": 3.0,
+        "total_length_mm": 50.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            84.0,
+            50.0
+          ],
+          [
+            109.0,
+            50.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          25.0
+        ],
+        "part": "chebyshev_rocker",
+        "role": "Chebyshev lambda 2.5a output rocker",
+        "rotation_deg": 0.0,
+        "spec": "chebyshev_rocker",
+        "thickness_mm": 3.0,
+        "total_length_mm": 25.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            12.0,
+            68.0
+          ],
+          [
+            23.0,
+            68.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          11.0
+        ],
+        "part": "hoekens_crank",
+        "role": "Hoekens velocity-variant input crank",
+        "rotation_deg": 0.0,
+        "spec": "hoekens_crank",
+        "thickness_mm": 3.0,
+        "total_length_mm": 11.0
+      },
+      {
+        "hole_centers_mm": [
+          [
+            84.0,
+            68.0
+          ],
+          [
+            112.0,
+            68.0
+          ],
+          [
+            140.5,
+            68.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          28.0,
+          56.5
+        ],
+        "part": "hoekens_coupler",
+        "role": "Hoekens coupler plus collinear tracer extension to rp=56.5 mm",
+        "rotation_deg": 0.0,
+        "spec": "hoekens_coupler",
+        "thickness_mm": 3.0,
+        "total_length_mm": 56.5
+      },
+      {
+        "hole_centers_mm": [
+          [
+            12.0,
+            86.0
+          ],
+          [
+            40.0,
+            86.0
+          ]
+        ],
+        "nominal_hole_positions_mm": [
+          0.0,
+          28.0
+        ],
+        "part": "hoekens_rocker",
+        "role": "Hoekens output rocker",
+        "rotation_deg": 0.0,
+        "spec": "hoekens_rocker",
+        "thickness_mm": 3.0,
+        "total_length_mm": 28.0
+      }
+    ],
+    "link_geometry": {
+      "chebyshev_coupler": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 50.0,
+        "hole_count": 3,
+        "hole_positions_mm": [
+          0.0,
+          25.0,
+          50.0
+        ],
+        "planar_material_area_mm2": 707.5093125850776,
+        "planar_points": 258,
+        "role": "Chebyshev lambda 2.5a coupler plus 2.5a collinear tracer extension",
+        "spec": "chebyshev_coupler",
+        "surface_triangles": 262,
+        "thickness_mm": 3.0
+      },
+      "chebyshev_crank": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 10.0,
+        "hole_count": 2,
+        "hole_positions_mm": [
+          0.0,
+          10.0
+        ],
+        "planar_material_area_mm2": 212.5125996319069,
+        "planar_points": 194,
+        "role": "Chebyshev lambda 1a input crank",
+        "spec": "chebyshev_crank",
+        "surface_triangles": 196,
+        "thickness_mm": 3.0
+      },
+      "chebyshev_rocker": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 25.0,
+        "hole_count": 2,
+        "hole_positions_mm": [
+          0.0,
+          25.0
+        ],
+        "planar_material_area_mm2": 407.5125996319068,
+        "planar_points": 194,
+        "role": "Chebyshev lambda 2.5a output rocker",
+        "spec": "chebyshev_rocker",
+        "surface_triangles": 196,
+        "thickness_mm": 3.0
+      },
+      "hoekens_coupler": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 56.5,
+        "hole_count": 3,
+        "hole_positions_mm": [
+          0.0,
+          28.0,
+          56.5
+        ],
+        "planar_material_area_mm2": 792.0093125850776,
+        "planar_points": 258,
+        "role": "Hoekens coupler plus collinear tracer extension to rp=56.5 mm",
+        "spec": "hoekens_coupler",
+        "surface_triangles": 262,
+        "thickness_mm": 3.0
+      },
+      "hoekens_crank": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 11.0,
+        "hole_count": 2,
+        "hole_positions_mm": [
+          0.0,
+          11.0
+        ],
+        "planar_material_area_mm2": 225.51259963190694,
+        "planar_points": 194,
+        "role": "Hoekens velocity-variant input crank",
+        "spec": "hoekens_crank",
+        "surface_triangles": 196,
+        "thickness_mm": 3.0
+      },
+      "hoekens_rocker": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 28.0,
+        "hole_count": 2,
+        "hole_positions_mm": [
+          0.0,
+          28.0
+        ],
+        "planar_material_area_mm2": 446.51259963190694,
+        "planar_points": 194,
+        "role": "Hoekens output rocker",
+        "spec": "hoekens_rocker",
+        "surface_triangles": 196,
+        "thickness_mm": 3.0
+      },
+      "watt_coupler": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 20.0,
+        "hole_count": 3,
+        "hole_positions_mm": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "planar_material_area_mm2": 317.5093125850774,
+        "planar_points": 258,
+        "role": "Watt coupler with exact midpoint tracer bore",
+        "spec": "watt_coupler",
+        "surface_triangles": 262,
+        "thickness_mm": 3.0
+      },
+      "watt_outer_bar": {
+        "boss_radius_mm": 6.5,
+        "center_distance_total_mm": 30.0,
+        "hole_count": 2,
+        "hole_positions_mm": [
+          0.0,
+          30.0
+        ],
+        "planar_material_area_mm2": 472.5125996319071,
+        "planar_points": 194,
+        "role": "Watt outer rocker; print two copies",
+        "spec": "watt_outer_bar",
+        "surface_triangles": 196,
+        "thickness_mm": 3.0
+      }
+    },
+    "loose_part_count": 9
+  },
+  "pin_print_plate": {
+    "layout": [
+      {
+        "center_xy_mm": [
+          10.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "fixed_input",
+        "overall_height_mm": 12.0,
+        "part": "fixed_input_low_pin",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "fixed input pivot; snap tip remains below the coupler tier"
+      },
+      {
+        "center_xy_mm": [
+          22.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "spare_fixed_input",
+        "overall_height_mm": 12.0,
+        "part": "fixed_input_low_pin_spare",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "spare fixed-input pin"
+      },
+      {
+        "center_xy_mm": [
+          34.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "moving_joint",
+        "overall_height_mm": 12.0,
+        "part": "moving_joint_pin_1",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "moving joint A or B"
+      },
+      {
+        "center_xy_mm": [
+          46.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "moving_joint",
+        "overall_height_mm": 12.0,
+        "part": "moving_joint_pin_2",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "moving joint A or B"
+      },
+      {
+        "center_xy_mm": [
+          58.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "spare_moving_joint",
+        "overall_height_mm": 12.0,
+        "part": "moving_joint_pin_spare_1",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "spare moving-joint pin"
+      },
+      {
+        "center_xy_mm": [
+          70.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "spare_moving_joint",
+        "overall_height_mm": 12.0,
+        "part": "moving_joint_pin_spare_2",
+        "shaft_top_z_mm": 10.0,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "spare moving-joint pin"
+      },
+      {
+        "center_xy_mm": [
+          82.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "fixed_output",
+        "overall_height_mm": 23.5,
+        "part": "fixed_output_tall_pin",
+        "shaft_top_z_mm": 21.5,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "fixed output pivot reaching the high tier-2 output rocker"
+      },
+      {
+        "center_xy_mm": [
+          94.0,
+          10.0
+        ],
+        "central_relief_bore_diameter_mm": 2.4,
+        "finger_width_deg": 50.0,
+        "flange_diameter_mm": 7.6,
+        "flexure_radial_wall_mm": 1.3,
+        "kind": "spare_fixed_output",
+        "overall_height_mm": 23.5,
+        "part": "fixed_output_tall_pin_spare",
+        "shaft_top_z_mm": 21.5,
+        "shank_diameter_mm": 5.0,
+        "slot_count": 4,
+        "slot_width_at_relief_bore_mm": 0.8377580409572781,
+        "slot_width_deg": 40.0,
+        "snap_ridge_max_diameter_mm": 5.64,
+        "use": "spare fixed-output tall pin"
+      }
+    ],
+    "pin_bore_ideal_diameter_mm": 5.64,
+    "pin_count": 8,
+    "pin_radial_clearance_mm": 0.32,
+    "spacer_count": 12,
+    "spacer_layout": [
+      {
+        "center_xy_mm": [
+          10.0,
+          28.0
+        ],
+        "height_mm": 1.6,
+        "inner_diameter_mm": 5.7,
+        "kind": "fixed_input_base_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "fixed_input_base_spacer_1",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "1.60 mm spacer column below tier-0 input at the fixed input pivot; one required plus spare"
+      },
+      {
+        "center_xy_mm": [
+          20.0,
+          28.0
+        ],
+        "height_mm": 1.6,
+        "inner_diameter_mm": 5.7,
+        "kind": "fixed_input_base_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "fixed_input_base_spacer_2",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "1.60 mm spacer column below tier-0 input at the fixed input pivot; one required plus spare"
+      },
+      {
+        "center_xy_mm": [
+          40.0,
+          28.0
+        ],
+        "height_mm": 2.599999999999998,
+        "inner_diameter_mm": 5.7,
+        "kind": "input_coupler_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "input_coupler_gap_spacer_1",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.60 mm spacer for the input-to-coupler pin stack at moving joint A; one required plus spares"
+      },
+      {
+        "center_xy_mm": [
+          50.0,
+          28.0
+        ],
+        "height_mm": 2.599999999999998,
+        "inner_diameter_mm": 5.7,
+        "kind": "input_coupler_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "input_coupler_gap_spacer_2",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.60 mm spacer for the input-to-coupler pin stack at moving joint A; one required plus spares"
+      },
+      {
+        "center_xy_mm": [
+          60.0,
+          28.0
+        ],
+        "height_mm": 2.599999999999998,
+        "inner_diameter_mm": 5.7,
+        "kind": "input_coupler_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "input_coupler_gap_spacer_3",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.60 mm spacer for the input-to-coupler pin stack at moving joint A; one required plus spares"
+      },
+      {
+        "center_xy_mm": [
+          70.0,
+          28.0
+        ],
+        "height_mm": 2.1999999999999993,
+        "inner_diameter_mm": 5.7,
+        "kind": "snap_retention_collar",
+        "outer_diameter_mm": 8.1,
+        "part": "snap_retention_collar_1",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.20 mm collar consuming the moving-joint snap tip below the high output tier"
+      },
+      {
+        "center_xy_mm": [
+          80.0,
+          28.0
+        ],
+        "height_mm": 2.1999999999999993,
+        "inner_diameter_mm": 5.7,
+        "kind": "snap_retention_collar",
+        "outer_diameter_mm": 8.1,
+        "part": "snap_retention_collar_2",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.20 mm collar consuming the moving-joint snap tip below the high output tier"
+      },
+      {
+        "center_xy_mm": [
+          90.0,
+          28.0
+        ],
+        "height_mm": 2.1999999999999993,
+        "inner_diameter_mm": 5.7,
+        "kind": "snap_retention_collar",
+        "outer_diameter_mm": 8.1,
+        "part": "snap_retention_collar_3",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.20 mm collar consuming the moving-joint snap tip below the high output tier"
+      },
+      {
+        "center_xy_mm": [
+          10.0,
+          44.0
+        ],
+        "height_mm": 2.8000000000000007,
+        "inner_diameter_mm": 5.7,
+        "kind": "coupler_output_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "coupler_output_gap_spacer_1",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.80 mm spacer for the coupler-to-output pin stack; use only above the swept coupler plane"
+      },
+      {
+        "center_xy_mm": [
+          20.0,
+          44.0
+        ],
+        "height_mm": 2.8000000000000007,
+        "inner_diameter_mm": 5.7,
+        "kind": "coupler_output_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "coupler_output_gap_spacer_2",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.80 mm spacer for the coupler-to-output pin stack; use only above the swept coupler plane"
+      },
+      {
+        "center_xy_mm": [
+          30.0,
+          44.0
+        ],
+        "height_mm": 2.8000000000000007,
+        "inner_diameter_mm": 5.7,
+        "kind": "coupler_output_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "coupler_output_gap_spacer_3",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.80 mm spacer for the coupler-to-output pin stack; use only above the swept coupler plane"
+      },
+      {
+        "center_xy_mm": [
+          40.0,
+          44.0
+        ],
+        "height_mm": 2.8000000000000007,
+        "inner_diameter_mm": 5.7,
+        "kind": "coupler_output_gap_spacer",
+        "outer_diameter_mm": 8.1,
+        "part": "coupler_output_gap_spacer_4",
+        "pin_radial_clearance_mm": 0.3500000000000001,
+        "use": "2.80 mm spacer for the coupler-to-output pin stack; use only above the swept coupler plane"
+      }
+    ],
+    "tracer_policy": "exact tracer points are the coupler bore centers; no protruding tracer pin is part of the swept collision model"
+  },
+  "pivot_system": {
+    "bore_polygon_segments": 64,
+    "ideal_bore_diameter_mm": 5.64,
+    "pin_bore_diametral_clearance_mm": 0.64,
+    "pin_bore_radial_clearance_mm": 0.32,
+    "pin_shaft_diameter_mm": 5.0,
+    "pin_shaft_radius_mm": 2.5,
+    "snap_ridge_max_diameter_mm": 5.64
+  },
+  "schema": "watt-chebyshev-lab.dimensions.v1",
+  "stl_files": {
+    "wattchebyshev_chebyshev_lambda_z_tier_assembly_preview.stl": {
+      "bed_footprint_mm": [
+        150.0,
+        110.0
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          0.0,
+          150.0
+        ],
+        "y_mm": [
+          0.0,
+          110.0
+        ],
+        "z_mm": [
+          0.0,
+          20.0
+        ]
+      },
+      "bytes": 284684,
+      "role": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "signed_volume_mm3": 68778.09515663156,
+      "triangles": 5692
+    },
+    "wattchebyshev_hoekens_z_tier_assembly_preview.stl": {
+      "bed_footprint_mm": [
+        150.0,
+        110.0
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          0.0,
+          150.0
+        ],
+        "y_mm": [
+          0.0,
+          110.0
+        ],
+        "z_mm": [
+          0.0,
+          20.0
+        ]
+      },
+      "bytes": 284684,
+      "role": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "signed_volume_mm3": 69187.59515663145,
+      "triangles": 5692
+    },
+    "wattchebyshev_indexed_baseplate.stl": {
+      "bed_footprint_mm": [
+        150.0,
+        110.0
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          0.0,
+          150.0
+        ],
+        "y_mm": [
+          0.0,
+          110.0
+        ],
+        "z_mm": [
+          0.0,
+          4.0
+        ]
+      },
+      "bytes": 154684,
+      "role": "printable indexed base plate",
+      "signed_volume_mm3": 64795.491621084744,
+      "triangles": 3092
+    },
+    "wattchebyshev_link_arm_print_plate.stl": {
+      "bed_footprint_mm": [
+        141.5,
+        85.0
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          5.5,
+          147.0
+        ],
+        "y_mm": [
+          7.5,
+          92.5
+        ],
+        "z_mm": [
+          0.0,
+          3.0
+        ]
+      },
+      "bytes": 390084,
+      "role": "printable flat link-arm print plate",
+      "signed_volume_mm3": 12162.310606640001,
+      "triangles": 7800
+    },
+    "wattchebyshev_snap_pin_print_plate.stl": {
+      "bed_footprint_mm": [
+        91.85,
+        41.849999999999994
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          5.95,
+          97.8
+        ],
+        "y_mm": [
+          6.2,
+          48.05
+        ],
+        "z_mm": [
+          0.0,
+          23.5
+        ]
+      },
+      "bytes": 1004884,
+      "role": "printable flat snap-pin and spacer print plate",
+      "signed_volume_mm3": 2647.410375692199,
+      "triangles": 20096
+    },
+    "wattchebyshev_watt_z_tier_assembly_preview.stl": {
+      "bed_footprint_mm": [
+        150.0,
+        110.0
+      ],
+      "bounds_mm": {
+        "x_mm": [
+          0.0,
+          150.0
+        ],
+        "y_mm": [
+          0.0,
+          110.0
+        ],
+        "z_mm": [
+          0.0,
+          20.0
+        ]
+      },
+      "bytes": 284684,
+      "role": "inspection-only suspended z-tier assembly preview; do not print as one piece",
+      "signed_volume_mm3": 68583.09515663152,
+      "triangles": 5692
+    }
+  },
+  "units": "mm unless otherwise noted",
+  "z_tier_architecture": {
+    "base_thickness_mm": 4.0,
+    "base_to_tier0_gap_mm": 1.6,
+    "fixed_input_snap_tip_z_mm": 10.8,
+    "link_thickness_mm": 3.0,
+    "minimum_required_clearance_mm": 0.3,
+    "moving_joint_snap_tip_z_mm": 16.4,
+    "tier_air_gaps_mm": [
+      2.599999999999998,
+      2.8000000000000007
+    ],
+    "tier_bottom_z_mm": [
+      5.6000000000000005,
+      11.2,
+      17.0
+    ],
+    "tier_order": {
+      "coupler": 1,
+      "input": 0,
+      "output": 2
+    }
+  }
+}

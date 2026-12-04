@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>WattChebyshevLab — Straight-Line Linkage Comparator</title>
+<style>
+:root{--ink:#142033;--muted:#5d6a7d;--panel:#ffffff;--paper:#f4f6f9;--line:#d8e0ea;--blue:#246bfe;--orange:#ef8b22;--purple:#7a4ecb;--green:#188a62;--red:#c43d4b;--dark:#0b1220;--shadow:0 16px 40px rgba(20,32,51,.10)}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-width:320px}header{padding:34px clamp(16px,4vw,52px) 22px;background:linear-gradient(135deg,#0c1527,#1b3765 62%,#274f8a);color:#fff}header .eyebrow{color:#9fc4ff}.eyebrow{margin:0 0 5px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.72rem;color:var(--blue)}h1{font-size:clamp(2rem,5vw,4rem);line-height:1;margin:.05em 0 .18em}h2{font-size:1.2rem;margin:.1rem 0 .6rem}h3{font-size:1rem;margin:.7rem 0 .3rem}.tagline{max-width:900px;font-size:1.08rem;color:#e2ecff;margin:0}.header-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}.hero-card{min-width:270px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);border-radius:16px;padding:16px 18px}.hero-card strong{display:block;font-size:1.45rem;margin:.2rem 0}.hero-card span{color:#dce8fb}main{padding:22px clamp(14px,3vw,42px) 44px;display:grid;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}.studio{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px}.controls{display:flex;flex-direction:column;gap:13px}.control-label{font-weight:750;display:flex;justify-content:space-between;gap:12px;align-items:center}output{color:var(--muted);font-variant-numeric:tabular-nums}select,input[type=range]{width:100%}select{appearance:none;border:1px solid var(--line);border-radius:10px;padding:10px 34px 10px 11px;background:#fff linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 14px center/7px 7px no-repeat;font-weight:700;color:var(--ink)}input[type=range]{accent-color:var(--blue)}button{border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;padding:10px 12px;cursor:pointer}button.secondary{background:#e7edf6;color:var(--ink)}button.warning{background:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}button:not(:disabled):hover{filter:brightness(.96)}.button-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.button-row.single{grid-template-columns:1fr}.status-card{border:1px solid var(--line);border-radius:13px;background:#f8fafc;padding:11px}.status-card p{margin:.25rem 0}.metric-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:var(--muted)}.metric-note{font-size:.8rem;color:var(--muted)}.demo-progress{height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}.demo-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}.canvas-panel{min-width:0;padding:14px}.canvas-heading{display:flex;justify-content:space-between;gap:18px;align-items:start;padding:2px 4px 10px}.mechanism-note{max-width:520px;color:var(--muted);font-size:.88rem;text-align:right;margin:.2rem 0 0}canvas{display:block;width:100%;border-radius:14px;background:#fbfcfe;border:1px solid #e1e7ef}#linkageCanvas{height:620px}#errorCanvas{height:330px}#comparisonCanvas{height:330px}.metric-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin-top:12px}.metric{border:1px solid var(--line);border-radius:13px;background:#f8fafc;padding:10px}.metric span{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800}.metric strong{font-size:1.05rem;font-variant-numeric:tabular-nums}.analysis-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.9fr);gap:20px}.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.83rem}.legend i{display:inline-block;width:20px;height:4px;border-radius:99px;margin-right:5px;vertical-align:middle}.legend .deviation{background:var(--red)}.legend .velocity{background:var(--green)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}tr.best td{background:#eefbf5}.note{color:var(--muted);font-size:.88rem}.kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kit-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#f9fbfd}.kit-card code,.inline-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:#edf2f8;border-radius:5px;padding:.1em .32em}.kit-card strong{display:block;margin-bottom:4px}.kit-card p{margin:.2rem 0;color:var(--muted);font-size:.86rem}.honesty{border-left:4px solid var(--green);background:#f0fbf6}.honesty strong{color:var(--green)}footer{padding:0 clamp(14px,3vw,42px) 28px;color:var(--muted);font-size:.84rem}@media(max-width:1000px){.studio,.analysis-grid{grid-template-columns:1fr}.metric-grid,.kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mechanism-note{text-align:left}.canvas-heading{display:block}#linkageCanvas{height:520px}}@media(max-width:620px){.header-grid{grid-template-columns:1fr}.metric-grid,.kit-grid{grid-template-columns:1fr}#linkageCanvas{height:430px}main{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-grid">
+    <div>
+      <p class="eyebrow">offline kinematics studio + CAD-only print kit</p>
+      <h1>WattChebyshevLab</h1>
+      <p class="tagline">Compare Watt's midpoint linkage, Chebyshev's canonical 1:2:2.5:2.5 lambda linkage, and a velocity-oriented Hoekens four-bar with exact circle-intersection kinematics — all locally in this one file.</p>
+    </div>
+    <div class="hero-card" aria-label="CAD honesty status">
+      <span class="metric-label">physical-print claims</span>
+      <strong>None</strong>
+      <span>CAD render and deterministic math audit only. No print result is asserted here.</span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="studio" id="studio">
+    <aside class="panel controls" aria-labelledby="controlsTitle">
+      <div>
+        <p class="eyebrow">interactive bench</p>
+        <h2 id="controlsTitle">Mechanism controls</h2>
+      </div>
+      <label class="control-label" for="mechanismSelect">Mechanism</label>
+      <select id="mechanismSelect">
+        <option value="watt">Watt midpoint linkage</option>
+        <option value="chebyshev_lambda">Chebyshev lambda 1:2:2.5:2.5</option>
+        <option value="hoekens">Hoekens velocity-oriented variant</option>
+      </select>
+
+      <label class="control-label" for="angleSlider">Input angle <output id="angleValue">0°</output></label>
+      <input id="angleSlider" type="range" min="-31" max="68" step="0.1" value="-20">
+
+      <label class="control-label" for="speedSlider">Animation speed <output id="speedValue">42°/s</output></label>
+      <input id="speedSlider" type="range" min="5" max="120" step="1" value="42">
+
+      <label class="control-label" for="magnificationSlider">Deviation microscope <output id="magnificationValue">100×</output></label>
+      <input id="magnificationSlider" type="range" min="10" max="500" step="10" value="100">
+
+      <div class="button-row">
+        <button type="button" id="playPauseButton">Pause motion</button>
+        <button type="button" id="resetTraceButton" class="secondary">Reset trace</button>
+      </div>
+      <div class="button-row single">
+        <button type="button" id="demoButton">Start 30 s judge demo</button>
+        <button type="button" id="cancelDemoButton" class="warning" disabled>Cancel demo</button>
+      </div>
+      <div class="demo-progress" aria-label="judge demo progress"><span id="demoProgress"></span></div>
+      <div class="button-row single">
+        <button type="button" id="exportSvgButton" class="secondary">Export current view as SVG</button>
+      </div>
+
+      <div class="status-card">
+        <span class="metric-label">studio status</span>
+        <p id="statusLine">Offline kinematics engine ready.</p>
+        <span class="metric-note" id="traceCount">0 live trace samples</span>
+      </div>
+    </aside>
+
+    <section class="panel canvas-panel" aria-labelledby="mechanismTitle">
+      <div class="canvas-heading">
+        <div>
+          <p class="eyebrow">live exact linkage</p>
+          <h2 id="mechanismTitle">Watt midpoint linkage</h2>
+        </div>
+        <p class="mechanism-note" id="mechanismNote">The midpoint of Watt's short coupler is traced over the disclosed ±20° input-rocker window.</p>
+      </div>
+      <canvas id="linkageCanvas" width="980" height="620" aria-label="animated exact linkage kinematic canvas"></canvas>
+      <div class="metric-grid" aria-label="current straight-line metrics">
+        <div class="metric"><span>max deviation</span><strong id="maxDeviation">—</strong></div>
+        <div class="metric"><span>RMS deviation</span><strong id="rmsDeviation">—</strong></div>
+        <div class="metric"><span>straight stroke</span><strong id="strokeMetric">—</strong></div>
+        <div class="metric"><span>velocity variation</span><strong id="velocityMetric">—</strong></div>
+        <div class="metric"><span>audit window</span><strong id="windowMetric">—</strong></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="analysis-grid">
+    <section class="panel" aria-labelledby="errorTitle">
+      <div class="canvas-heading">
+        <div>
+          <p class="eyebrow">deviation and velocity microscope</p>
+          <h2 id="errorTitle">Signed error along the disclosed straight segment</h2>
+        </div>
+        <div class="legend"><span><i class="deviation"></i>magnified signed deviation</span><span><i class="velocity"></i>geometric velocity ratio</span></div>
+      </div>
+      <canvas id="errorCanvas" width="980" height="330" aria-label="magnified deviation and velocity graph"></canvas>
+      <p class="note">Velocity is plotted as ds/dθ in mm per radian of input angle. It is a kinematic velocity ratio, not a claim about motor torque, friction, print fit, or hand speed.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="compareTitle">
+      <p class="eyebrow">side-by-side audit</p>
+      <h2 id="compareTitle">Three-mechanism comparison</h2>
+      <canvas id="comparisonCanvas" width="520" height="330" aria-label="comparison of deviation and velocity uniformity"></canvas>
+      <table aria-label="exact numerical comparison">
+        <thead><tr><th>Mechanism</th><th>Max dev.</th><th>Stroke</th><th>Vel. var.</th></tr></thead>
+        <tbody>
+          <tr><td>Watt ±20°</td><td id="tableWattDeviation">—</td><td id="tableWattStroke">—</td><td id="tableWattVelocity">—</td></tr>
+          <tr><td>Chebyshev 90–270°</td><td id="tableChebyshevDeviation">—</td><td id="tableChebyshevStroke">—</td><td id="tableChebyshevVelocity">—</td></tr>
+          <tr><td>Hoekens 90–270°</td><td id="tableHoekensDeviation">—</td><td id="tableHoekensStroke">—</td><td id="tableHoekensVelocity">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <section class="panel" aria-labelledby="kitTitle">
+    <p class="eyebrow">printable CAD kit artifacts</p>
+    <h2 id="kitTitle">Generated local STLs</h2>
+    <div class="kit-grid">
+      <div class="kit-card"><strong>Indexed base plate</strong><code>cad/wattchebyshev_indexed_baseplate.stl</code><p>150 × 110 mm plate, ten precision pivot/datum bores, recessed 10 mm index ticks.</p></div>
+      <div class="kit-card"><strong>Interchangeable arms</strong><code>cad/wattchebyshev_link_arm_print_plate.stl</code><p>Nine loose flat-print arms including the two extended tracer couplers.</p></div>
+      <div class="kit-card"><strong>Snap pivots + spacers</strong><code>cad/wattchebyshev_snap_pin_print_plate.stl</code><p>Slotted snap pins and custom 1.60/2.20/2.60/2.80 mm tier spacers.</p></div>
+      <div class="kit-card"><strong>Watt z-tier preview</strong><code>cad/wattchebyshev_watt_z_tier_assembly_preview.stl</code><p>Inspection-only suspended assembly; not a print-in-place part.</p></div>
+      <div class="kit-card"><strong>Chebyshev z-tier preview</strong><code>cad/wattchebyshev_chebyshev_lambda_z_tier_assembly_preview.stl</code><p>Shows tier-0 crank, tier-1 extended coupler, tier-2 rocker.</p></div>
+      <div class="kit-card"><strong>Hoekens z-tier preview</strong><code>cad/wattchebyshev_hoekens_z_tier_assembly_preview.stl</code><p>Same interchangeable bench architecture using the Hoekens hole pair.</p></div>
+    </div>
+  </section>
+
+  <section class="panel honesty" aria-labelledby="honestyTitle">
+    <p class="eyebrow">honesty boundary</p>
+    <h2 id="honestyTitle"><strong>CAD-render-only evidence</strong></h2>
+    <p>This page performs exact planar kinematics in your local browser and the repository contains deterministic watertight binary STL validation. Neither artifact proves print fit, material strength, repeatability on any particular printer, safety, or contest eligibility. Those remain physical validation tasks for the builder.</p>
+  </section>
+</main>
+<footer>WattChebyshevLab is self-contained: no CDN, no font download, no analytics, no network calls, and no external JavaScript or CSS.</footer>
+<script>
+(function () {
+'use strict';
+
+var TAU = Math.PI * 2;
+var MECHANISM_ORDER = ['watt', 'chebyshev_lambda', 'hoekens'];
+var COLORS = {
+  input: '#246bfe',
+  coupler: '#ef8b22',
+  output: '#7a4ecb',
+  tracer: '#c43d4b',
+  ground: '#263043',
+  curve: '#9aa9bb',
+  straight: '#188a62',
+  fit: '#c43d4b',
+  grid: '#e3e9f1',
+  text: '#142033'
+};
+
+var MECHANISMS = {
+  watt: {
+    id: 'watt',
+    name: 'Watt midpoint linkage',
+    couplerHalfMm: 10,
+    outerBarMm: 30,
+    branch: 1,
+    straightStartDeg: -20,
+    straightEndDeg: 20,
+    animationStartDeg: -31,
+    animationEndDeg: 68,
+    note: "The midpoint of Watt's short coupler is traced over the disclosed ±20° input-rocker window. The wider slider range shows the feasible instructional motion, not the claimed straight window.",
+    ratio: 'a=10 mm half-coupler, b=30 mm outer bars'
+  },
+  chebyshev_lambda: {
+    id: 'chebyshev_lambda',
+    name: 'Chebyshev lambda linkage',
+    groundMm: 20,
+    crankMm: 10,
+    couplerMm: 25,
+    rockerMm: 25,
+    couplerPointMm: 50,
+    branch: 1,
+    straightStartDeg: 90,
+    straightEndDeg: 270,
+    animationStartDeg: 0,
+    animationEndDeg: 360,
+    note: 'Canonical lambda proportions 1:2:2.5:2.5 with the tracer another 2.5a beyond the rocker joint; the 90–270° crank half-cycle is audited.',
+    ratio: 'crank:ground:coupler:rocker = 1:2:2.5:2.5, AP/AB=2'
+  },
+  hoekens: {
+    id: 'hoekens',
+    name: 'Hoekens velocity-oriented linkage',
+    groundMm: 23,
+    crankMm: 11,
+    couplerMm: 28,
+    rockerMm: 28,
+    couplerPointMm: 56.5,
+    branch: 1,
+    straightStartDeg: 90,
+    straightEndDeg: 270,
+    animationStartDeg: 0,
+    animationEndDeg: 360,
+    note: 'A distinct velocity-oriented Hoekens teaching variant with ground:crank:coupler:rocker ratios 2.3:1.1:2.8:2.8 and rp=56.5 mm; the same 90–270° audit window is used.',
+    ratio: '2.3:1.1:2.8:2.8 with rp=5.65 units, scaled by 10 mm'
+  }
+};
+
+function byId(id) { return document.getElementById(id); }
+function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+function distance(a, b) { var dx = a.x - b.x; var dy = a.y - b.y; return Math.sqrt(dx*dx + dy*dy); }
+function midpoint(a, b) { return { x: (a.x+b.x)/2, y: (a.y+b.y)/2 }; }
+function fmt(value, digits) { return Number(value).toFixed(digits === undefined ? 3 : digits); }
+function fmtMm(value, digits) { return fmt(value, digits === undefined ? 3 : digits) + ' mm'; }
+function fmtPct(value) { return fmt(value, 2) + '%'; }
+function xmlEscape(text) { return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function circleIntersection(c0, r0, c1, r1, branch) {
+  var dx = c1.x - c0.x;
+  var dy = c1.y - c0.y;
+  var d = Math.sqrt(dx*dx + dy*dy);
+  if (!(d > 1e-12) || d > r0+r1+1e-10 || d < Math.abs(r0-r1)-1e-10) {
+    throw new RangeError('link closure impossible');
+  }
+  var along = (r0*r0 - r1*r1 + d*d)/(2*d);
+  var heightSq = r0*r0 - along*along;
+  if (heightSq < -1e-9) { throw new RangeError('negative circle-intersection height'); }
+  var height = Math.sqrt(Math.max(0, heightSq));
+  var mx = c0.x + along*dx/d;
+  var my = c0.y + along*dy/d;
+  var sign = branch < 0 ? -1 : 1;
+  return { x: mx - sign*dy/d*height, y: my + sign*dx/d*height };
+}
+
+function fourbarPose(spec, thetaDeg) {
+  var theta = thetaDeg*Math.PI/180;
+  var fixedInput = { x: 0, y: 0 };
+  var fixedOutput = { x: spec.groundMm, y: 0 };
+  var inputJoint = { x: spec.crankMm*Math.cos(theta), y: spec.crankMm*Math.sin(theta) };
+  var outputJoint = circleIntersection(inputJoint, spec.couplerMm, fixedOutput, spec.rockerMm, spec.branch);
+  var ratio = spec.couplerPointMm/spec.couplerMm;
+  var tracer = {
+    x: inputJoint.x + ratio*(outputJoint.x-inputJoint.x),
+    y: inputJoint.y + ratio*(outputJoint.y-inputJoint.y)
+  };
+  return {
+    id: spec.id,
+    thetaDeg: thetaDeg,
+    fixedInput: fixedInput,
+    fixedOutput: fixedOutput,
+    inputJoint: inputJoint,
+    outputJoint: outputJoint,
+    tracer: tracer,
+    links: [
+      { kind: 'input', a: fixedInput, b: inputJoint, label: 'crank' },
+      { kind: 'coupler', a: inputJoint, b: tracer, label: 'extended coupler' },
+      { kind: 'output', a: fixedOutput, b: outputJoint, label: 'rocker' }
+    ],
+    joints: [fixedInput, fixedOutput, inputJoint, outputJoint, tracer]
+  };
+}
+
+function wattPose(thetaDeg) {
+  var spec = MECHANISMS.watt;
+  var aLen = spec.couplerHalfMm;
+  var bLen = spec.outerBarMm;
+  var theta = thetaDeg*Math.PI/180;
+  var fixedInput = { x: -bLen, y: -aLen };
+  var fixedOutput = { x: bLen, y: aLen };
+  var inputJoint = { x: fixedInput.x + bLen*Math.cos(theta), y: fixedInput.y + bLen*Math.sin(theta) };
+  var outputJoint = circleIntersection(inputJoint, 2*aLen, fixedOutput, bLen, spec.branch);
+  var tracer = midpoint(inputJoint, outputJoint);
+  return {
+    id: 'watt',
+    thetaDeg: thetaDeg,
+    fixedInput: fixedInput,
+    fixedOutput: fixedOutput,
+    inputJoint: inputJoint,
+    outputJoint: outputJoint,
+    tracer: tracer,
+    links: [
+      { kind: 'input', a: fixedInput, b: inputJoint, label: 'left outer bar' },
+      { kind: 'coupler', a: inputJoint, b: outputJoint, label: 'midpoint coupler' },
+      { kind: 'output', a: fixedOutput, b: outputJoint, label: 'right outer bar' }
+    ],
+    joints: [fixedInput, fixedOutput, inputJoint, outputJoint, tracer]
+  };
+}
+
+function poseFor(id, thetaDeg) {
+  if (id === 'watt') { return wattPose(thetaDeg); }
+  return fourbarPose(MECHANISMS[id], thetaDeg);
+}
+
+function sampleRange(start, end, count) {
+  var values = [];
+  for (var i = 0; i < count; i += 1) { values.push(start + (end-start)*i/(count-1)); }
+  return values;
+}
+
+function sampleTracer(id, start, end, count) {
+  var angles = sampleRange(start, end, count);
+  var samples = [];
+  for (var i = 0; i < angles.length; i += 1) {
+    try {
+      var pose = poseFor(id, angles[i]);
+      samples.push({ thetaDeg: angles[i], point: pose.tracer, pose: pose });
+    } catch (error) {
+      // Watt has a limited feasible rocker range.  Invalid samples are omitted
+      // rather than interpolated or hidden.
+    }
+  }
+  return samples;
+}
+
+function analyzePositions(samples) {
+  var points = samples.map(function (sample) { return sample.point; });
+  var angles = samples.map(function (sample) { return sample.thetaDeg; });
+  var p0 = points[0];
+  var p1 = points[points.length-1];
+  var vx = p1.x-p0.x;
+  var vy = p1.y-p0.y;
+  var endpointDistance = Math.sqrt(vx*vx+vy*vy);
+  if (!(endpointDistance > 1e-12)) { throw new RangeError('straight-window endpoints coincide'); }
+  var ux = vx/endpointDistance;
+  var uy = vy/endpointDistance;
+  var nx = -uy;
+  var ny = ux;
+  var rows = [];
+  var minDeviation = Infinity;
+  var maxDeviation = -Infinity;
+  var sumSq = 0;
+  var minProjection = Infinity;
+  var maxProjection = -Infinity;
+  for (var i = 0; i < points.length; i += 1) {
+    var rx = points[i].x-p0.x;
+    var ry = points[i].y-p0.y;
+    var projection = rx*ux + ry*uy;
+    var deviation = rx*nx + ry*ny;
+    rows.push({ thetaDeg: angles[i], point: points[i], projection: projection, deviation: deviation, velocity: null });
+    minProjection = Math.min(minProjection, projection);
+    maxProjection = Math.max(maxProjection, projection);
+    minDeviation = Math.min(minDeviation, deviation);
+    maxDeviation = Math.max(maxDeviation, deviation);
+    sumSq += deviation*deviation;
+  }
+  var velocities = [];
+  for (var j = 1; j < rows.length-1; j += 1) {
+    var dt = (rows[j+1].thetaDeg-rows[j-1].thetaDeg)*Math.PI/180;
+    var velocity = (rows[j+1].projection-rows[j-1].projection)/dt;
+    rows[j].velocity = velocity;
+    velocities.push(velocity);
+  }
+  var meanVelocity = velocities.reduce(function (sum, value) { return sum+value; }, 0)/velocities.length;
+  var minVelocity = Math.min.apply(Math, velocities);
+  var maxVelocity = Math.max.apply(Math, velocities);
+  return {
+    rows: rows,
+    maxAbsDeviationMm: Math.max(Math.abs(minDeviation), Math.abs(maxDeviation)),
+    minSignedDeviationMm: minDeviation,
+    maxSignedDeviationMm: maxDeviation,
+    rmsDeviationMm: Math.sqrt(sumSq/rows.length),
+    strokeProjectionMm: maxProjection-minProjection,
+    endpointDistanceMm: endpointDistance,
+    lineAngleDeg: Math.atan2(uy, ux)*180/Math.PI,
+    velocityMinMmPerRad: minVelocity,
+    velocityMaxMmPerRad: maxVelocity,
+    velocityMeanMmPerRad: meanVelocity,
+    velocityVariationPct: (maxVelocity-minVelocity)/Math.abs(meanVelocity)*100,
+    axis: { x: ux, y: uy },
+    normal: { x: nx, y: ny },
+    startPoint: p0,
+    endPoint: p1
+  };
+}
+
+function analyzeMechanism(id, count) {
+  var spec = MECHANISMS[id];
+  return analyzePositions(sampleTracer(id, spec.straightStartDeg, spec.straightEndDeg, count || 721));
+}
+
+var state = {
+  mechanism: 'watt',
+  angleDeg: -20,
+  direction: 1,
+  playing: true,
+  speedDeg: 42,
+  trace: [],
+  analyses: {},
+  curves: {},
+  demo: null,
+  lastTimestamp: null
+};
+
+function spec() { return MECHANISMS[state.mechanism]; }
+function currentAnalysis() { return state.analyses[state.mechanism]; }
+
+function computeKinematicsCache() {
+  MECHANISM_ORDER.forEach(function (id) {
+    state.analyses[id] = analyzeMechanism(id, 721);
+    var s = MECHANISMS[id];
+    state.curves[id] = sampleTracer(id, s.animationStartDeg, s.animationEndDeg, id === 'watt' ? 500 : 1441);
+  });
+}
+
+function setText(id, value) { byId(id).textContent = value; }
+
+function updateComparisonTable() {
+  var watt = state.analyses.watt;
+  var cheb = state.analyses.chebyshev_lambda;
+  var hoek = state.analyses.hoekens;
+  setText('tableWattDeviation', fmtMm(watt.maxAbsDeviationMm, 4));
+  setText('tableWattStroke', fmtMm(watt.strokeProjectionMm, 2));
+  setText('tableWattVelocity', fmtPct(watt.velocityVariationPct));
+  setText('tableChebyshevDeviation', fmtMm(cheb.maxAbsDeviationMm, 4));
+  setText('tableChebyshevStroke', fmtMm(cheb.strokeProjectionMm, 2));
+  setText('tableChebyshevVelocity', fmtPct(cheb.velocityVariationPct));
+  setText('tableHoekensDeviation', fmtMm(hoek.maxAbsDeviationMm, 4));
+  setText('tableHoekensStroke', fmtMm(hoek.strokeProjectionMm, 2));
+  setText('tableHoekensVelocity', fmtPct(hoek.velocityVariationPct));
+}
+
+function configureMechanism(id, announce, preserveAngle) {
+  if (!MECHANISMS[id]) { throw new RangeError('unknown mechanism'); }
+  state.mechanism = id;
+  state.direction = 1;
+  var s = spec();
+  if (!preserveAngle) { state.angleDeg = s.straightStartDeg; }
+  state.angleDeg = clamp(state.angleDeg, s.animationStartDeg, s.animationEndDeg);
+  state.trace = [];
+  byId('mechanismSelect').value = id;
+  var slider = byId('angleSlider');
+  slider.min = String(s.animationStartDeg);
+  slider.max = String(s.animationEndDeg);
+  slider.step = id === 'watt' ? '0.1' : '0.5';
+  slider.value = String(state.angleDeg);
+  var analysis = currentAnalysis();
+  setText('mechanismTitle', s.name);
+  setText('mechanismNote', s.note);
+  setText('maxDeviation', fmtMm(analysis.maxAbsDeviationMm, 4));
+  setText('rmsDeviation', fmtMm(analysis.rmsDeviationMm, 4));
+  setText('strokeMetric', fmtMm(analysis.strokeProjectionMm, 2));
+  setText('velocityMetric', fmtPct(analysis.velocityVariationPct));
+  setText('windowMetric', fmt(s.straightStartDeg, 0) + '° to ' + fmt(s.straightEndDeg, 0) + '°');
+  setText('traceCount', '0 live trace samples');
+  setText('statusLine', announce || (s.name + ' loaded. Exact circle-intersection kinematics are running locally.'));
+  updateOutputLabels();
+  drawAll();
+}
+
+function updateOutputLabels() {
+  setText('angleValue', fmt(state.angleDeg, 1) + '°');
+  setText('speedValue', fmt(state.speedDeg, 0) + '°/s');
+  setText('magnificationValue', byId('magnificationSlider').value + '×');
+}
+
+function canvasSize(canvas) {
+  var ratio = window.devicePixelRatio || 1;
+  var box = canvas.getBoundingClientRect();
+  var width = Math.max(320, Math.round(box.width*ratio));
+  var height = Math.max(240, Math.round(box.height*ratio));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  return { width: width, height: height, ratio: ratio };
+}
+
+function boundsForPoints(points) {
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  points.forEach(function (p) {
+    minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
+    maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y);
+  });
+  if (!(maxX > minX)) { maxX = minX+1; }
+  if (!(maxY > minY)) { maxY = minY+1; }
+  return { minX: minX, minY: minY, maxX: maxX, maxY: maxY };
+}
+
+function collectScenePoints(pose) {
+  var points = [];
+  pose.links.forEach(function (link) { points.push(link.a); points.push(link.b); });
+  pose.joints.forEach(function (point) { points.push(point); });
+  state.curves[state.mechanism].forEach(function (sample) { points.push(sample.point); });
+  return points;
+}
+
+function makeTransform(width, height, points) {
+  var bounds = boundsForPoints(points);
+  var padX = Math.max(7, (bounds.maxX-bounds.minX)*0.08);
+  var padY = Math.max(7, (bounds.maxY-bounds.minY)*0.08);
+  var spanX = bounds.maxX-bounds.minX+2*padX;
+  var spanY = bounds.maxY-bounds.minY+2*padY;
+  var scale = Math.min(width/spanX, height/spanY);
+  var centerX = (bounds.minX+bounds.maxX)/2;
+  var centerY = (bounds.minY+bounds.maxY)/2;
+  return {
+    scale: scale,
+    toScreen: function (point) {
+      return { x: width/2 + (point.x-centerX)*scale, y: height/2 - (point.y-centerY)*scale };
+    }
+  };
+}
+
+function drawScreenGrid(ctx, width, height) {
+  ctx.save();
+  ctx.strokeStyle = COLORS.grid;
+  ctx.lineWidth = 1;
+  for (var x = 0; x <= width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+  for (var y = 0; y <= height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+  ctx.restore();
+}
+
+function drawLine(ctx, a, b, transform, color, width, dash) {
+  var pa = transform.toScreen(a);
+  var pb = transform.toScreen(b);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  if (dash) { ctx.setLineDash(dash); }
+  ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+  ctx.restore();
+}
+
+function drawPolyline(ctx, points, transform, color, width, dash, close) {
+  if (!points || points.length < 2) { return; }
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  if (dash) { ctx.setLineDash(dash); }
+  ctx.beginPath();
+  points.forEach(function (point, index) {
+    var p = transform.toScreen(point);
+    if (index === 0) { ctx.moveTo(p.x, p.y); } else { ctx.lineTo(p.x, p.y); }
+  });
+  if (close) { ctx.closePath(); }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoint(ctx, point, transform, fill, radius, label) {
+  var p = transform.toScreen(point);
+  ctx.save();
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, TAU); ctx.fill(); ctx.stroke();
+  if (label) {
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillStyle = COLORS.text;
+    ctx.fillText(label, p.x+radius+4, p.y-radius-3);
+  }
+  ctx.restore();
+}
+
+function drawMain() {
+  var canvas = byId('linkageCanvas');
+  var size = canvasSize(canvas);
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size.width, size.height);
+  ctx.fillStyle = '#fbfcfe'; ctx.fillRect(0, 0, size.width, size.height);
+  drawScreenGrid(ctx, size.width, size.height);
+  var pose = poseFor(state.mechanism, state.angleDeg);
+  var transform = makeTransform(size.width, size.height, collectScenePoints(pose));
+  var fullCurve = state.curves[state.mechanism].map(function (sample) { return sample.point; });
+  var straightRows = currentAnalysis().rows.map(function (row) { return row.point; });
+  var analysis = currentAnalysis();
+
+  drawPolyline(ctx, fullCurve, transform, COLORS.curve, 2, null, state.mechanism !== 'watt');
+  drawPolyline(ctx, straightRows, transform, COLORS.straight, 5, null, false);
+
+  var fitA = {
+    x: analysis.startPoint.x - analysis.axis.x*3,
+    y: analysis.startPoint.y - analysis.axis.y*3
+  };
+  var fitB = {
+    x: analysis.endPoint.x + analysis.axis.x*3,
+    y: analysis.endPoint.y + analysis.axis.y*3
+  };
+  drawLine(ctx, fitA, fitB, transform, COLORS.fit, 2, [8, 7]);
+  drawLine(ctx, pose.fixedInput, pose.fixedOutput, transform, COLORS.ground, 3, [5, 5]);
+
+  pose.links.forEach(function (link) {
+    drawLine(ctx, link.a, link.b, transform, COLORS[link.kind], 8, null);
+  });
+  pose.links.forEach(function (link) {
+    drawLine(ctx, link.a, link.b, transform, 'rgba(255,255,255,.32)', 2, null);
+  });
+
+  drawPoint(ctx, pose.fixedInput, transform, COLORS.ground, 7, state.mechanism === 'watt' ? 'W1' : 'O2');
+  drawPoint(ctx, pose.fixedOutput, transform, COLORS.ground, 7, state.mechanism === 'watt' ? 'W2' : 'O4');
+  drawPoint(ctx, pose.inputJoint, transform, COLORS.input, 6, 'A');
+  drawPoint(ctx, pose.outputJoint, transform, COLORS.output, 6, 'B');
+  drawPoint(ctx, pose.tracer, transform, COLORS.tracer, 7, 'P');
+
+  if (state.trace.length > 1) {
+    drawPolyline(ctx, state.trace, transform, 'rgba(196,61,75,.65)', 3, null, false);
+  }
+
+  ctx.save();
+  ctx.fillStyle = COLORS.text;
+  ctx.font = '700 13px system-ui, sans-serif';
+  ctx.fillText('gray: exact full coupler curve   green: disclosed straight segment   red dashed: endpoint reference line', 14, size.height-15);
+  ctx.restore();
+}
+
+function drawErrorGraph() {
+  var canvas = byId('errorCanvas');
+  var size = canvasSize(canvas);
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size.width, size.height);
+  ctx.fillStyle = '#fbfcfe'; ctx.fillRect(0, 0, size.width, size.height);
+  var rows = currentAnalysis().rows;
+  var margin = { left: 58, right: 24, top: 26, bottom: 42 };
+  var plotW = size.width-margin.left-margin.right;
+  var plotH = size.height-margin.top-margin.bottom;
+  var maxAbs = Math.max(1e-9, currentAnalysis().maxAbsDeviationMm);
+  var mag = Number(byId('magnificationSlider').value);
+  var minProjection = rows[0].projection;
+  var maxProjection = rows[rows.length-1].projection;
+  var velMin = currentAnalysis().velocityMinMmPerRad;
+  var velMax = currentAnalysis().velocityMaxMmPerRad;
+  if (!(velMax > velMin)) { velMax = velMin+1; }
+
+  function xFor(projection) { return margin.left + (projection-minProjection)/(maxProjection-minProjection)*plotW; }
+  function yDeviation(deviation) { return margin.top + plotH/2 - deviation/maxAbs*(plotH*0.40); }
+  function yVelocity(velocity) { return margin.top + plotH - (velocity-velMin)/(velMax-velMin)*plotH; }
+
+  ctx.save();
+  ctx.strokeStyle = COLORS.grid; ctx.lineWidth = 1;
+  for (var i = 0; i <= 8; i += 1) {
+    var y = margin.top + plotH*i/8;
+    ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(size.width-margin.right, y); ctx.stroke();
+  }
+  for (var j = 0; j <= 10; j += 1) {
+    var x = margin.left + plotW*j/10;
+    ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, margin.top+plotH); ctx.stroke();
+  }
+  ctx.strokeStyle = '#8d99aa'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(margin.left, yDeviation(0)); ctx.lineTo(size.width-margin.right, yDeviation(0)); ctx.stroke();
+
+  ctx.strokeStyle = COLORS.red || '#c43d4b'; ctx.lineWidth = 3; ctx.beginPath();
+  rows.forEach(function (row, index) {
+    var x = xFor(row.projection); var y = yDeviation(row.deviation);
+    if (index === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+  });
+  ctx.stroke();
+
+  ctx.strokeStyle = '#188a62'; ctx.lineWidth = 2.4; ctx.beginPath();
+  var started = false;
+  rows.forEach(function (row) {
+    if (row.velocity === null) { return; }
+    var x = xFor(row.projection); var y = yVelocity(row.velocity);
+    if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+  });
+  ctx.stroke();
+
+  ctx.fillStyle = COLORS.text;
+  ctx.font = '700 12px system-ui, sans-serif';
+  ctx.fillText('signed normal deviation, displayed at ' + mag + '× visual magnification (shape is not rescaled in the data)', margin.left, 16);
+  ctx.fillText('straight-station projection (mm)', margin.left + plotW/2 - 80, size.height-10);
+  ctx.save();
+  ctx.translate(15, margin.top+plotH/2+70); ctx.rotate(-Math.PI/2);
+  ctx.fillText('normalized graph height', 0, 0);
+  ctx.restore();
+  ctx.fillStyle = '#5d6a7d';
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.fillText('deviation ±' + fmt(maxAbs, 4) + ' mm', margin.left, margin.top+14);
+  ctx.fillText('velocity ' + fmt(velMin, 2) + '–' + fmt(velMax, 2) + ' mm/rad', margin.left+180, margin.top+14);
+  ctx.restore();
+}
+
+function drawComparison() {
+  var canvas = byId('comparisonCanvas');
+  var size = canvasSize(canvas);
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size.width, size.height);
+  ctx.fillStyle = '#fbfcfe'; ctx.fillRect(0, 0, size.width, size.height);
+  var labels = ['Watt', 'Chebyshev', 'Hoekens'];
+  var colors = ['#246bfe', '#ef8b22', '#7a4ecb'];
+  var deviations = MECHANISM_ORDER.map(function (id) { return state.analyses[id].maxAbsDeviationMm; });
+  var velocities = MECHANISM_ORDER.map(function (id) { return state.analyses[id].velocityVariationPct; });
+  var maxDeviation = Math.max.apply(Math, deviations);
+  var maxVelocity = Math.max.apply(Math, velocities);
+
+  function panel(index, title, values, maximum, formatter) {
+    var x0 = 28;
+    var y0 = 32 + index*150;
+    var width = size.width-170;
+    ctx.fillStyle = COLORS.text;
+    ctx.font = '800 13px system-ui, sans-serif';
+    ctx.fillText(title, x0, y0-10);
+    values.forEach(function (value, row) {
+      var y = y0 + row*40;
+      var bar = Math.max(2, value/maximum*width);
+      ctx.fillStyle = colors[row];
+      ctx.fillRect(x0+92, y, bar, 20);
+      ctx.fillStyle = COLORS.text;
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillText(labels[row], x0, y+15);
+      ctx.fillStyle = '#405066';
+      ctx.fillText(formatter(value), x0+96+bar+5, y+15);
+    });
+  }
+  panel(0, 'maximum straight-line deviation (lower is straighter)', deviations, maxDeviation, function (v) { return fmt(v, 4) + ' mm'; });
+  panel(1, 'geometric velocity variation (lower is more uniform)', velocities, maxVelocity, function (v) { return fmt(v, 2) + '%'; });
+}
+
+function drawAll() {
+  drawMain();
+  drawErrorGraph();
+  drawComparison();
+}
+
+function appendLiveTrace() {
+  try {
+    var tracer = poseFor(state.mechanism, state.angleDeg).tracer;
+    var last = state.trace[state.trace.length-1];
+    if (!last || distance(last, tracer) > 0.015) {
+      state.trace.push(tracer);
+      if (state.trace.length > 1200) { state.trace.shift(); }
+      setText('traceCount', String(state.trace.length) + ' live trace samples');
+    }
+  } catch (error) {
+    // invalid manual poses are ignored; Watt's feasible range is bounded
+  }
+}
+
+function advanceOrdinary(dt) {
+  var s = spec();
+  if (state.mechanism === 'watt') {
+    state.angleDeg += state.direction*state.speedDeg*dt;
+    if (state.angleDeg >= s.animationEndDeg) { state.angleDeg = s.animationEndDeg; state.direction = -1; }
+    if (state.angleDeg <= s.animationStartDeg) { state.angleDeg = s.animationStartDeg; state.direction = 1; }
+  } else {
+    var span = s.animationEndDeg-s.animationStartDeg;
+    state.angleDeg += state.speedDeg*dt;
+    while (state.angleDeg > s.animationEndDeg) { state.angleDeg -= span; }
+    while (state.angleDeg < s.animationStartDeg) { state.angleDeg += span; }
+  }
+  byId('angleSlider').value = String(state.angleDeg);
+}
+
+function demoAngle(id, localSeconds) {
+  if (id === 'watt') {
+    var fraction = localSeconds/10;
+    return -20 + 40*(0.5-0.5*Math.cos(2*Math.PI*2*fraction));
+  }
+  return (90 + 720*localSeconds/10) % 360;
+}
+
+function updateDemo(now) {
+  var demo = state.demo;
+  var elapsed = (now-demo.startMs)/1000;
+  if (elapsed >= 30) {
+    finishDemo();
+    return;
+  }
+  var phase = Math.min(2, Math.floor(elapsed/10));
+  var id = MECHANISM_ORDER[phase];
+  var local = elapsed-phase*10;
+  if (demo.phase !== phase) {
+    demo.phase = phase;
+    configureMechanism(id, 'Judge demo phase ' + (phase+1) + '/3: ' + MECHANISMS[id].name + '.', false);
+    state.playing = false;
+  }
+  state.angleDeg = demoAngle(id, local);
+  byId('angleSlider').value = String(state.angleDeg);
+  byId('demoProgress').style.width = fmt(elapsed/30*100, 2) + '%';
+  setText('statusLine', 'Judge demo ' + fmt(elapsed, 1) + ' s / 30.0 s — ' + MECHANISMS[id].name + '. Cancel is available at any time.');
+}
+
+function startDemo() {
+  cancelDemo(true);
+  state.demo = { startMs: performance.now(), phase: -1 };
+  state.playing = false;
+  byId('demoButton').textContent = 'Replay 30 s judge demo';
+  byId('cancelDemoButton').disabled = false;
+  setText('playPauseButton', 'Resume motion');
+  setText('statusLine', 'Judge demo started: three 10 s mechanism phases.');
+}
+
+function finishDemo() {
+  state.demo = null;
+  byId('demoProgress').style.width = '100%';
+  byId('cancelDemoButton').disabled = true;
+  setText('statusLine', '30 s judge demo complete. Use Replay to run the same deterministic three-phase sequence again.');
+}
+
+function cancelDemo(silent) {
+  if (state.demo) { state.demo = null; }
+  byId('demoProgress').style.width = '0';
+  byId('cancelDemoButton').disabled = true;
+  if (!silent) { setText('statusLine', 'Judge demo cancelled. The current mechanism remains available for manual inspection.'); }
+}
+
+function animationFrame(now) {
+  if (state.lastTimestamp === null) { state.lastTimestamp = now; }
+  var dt = clamp((now-state.lastTimestamp)/1000, 0, 0.06);
+  state.lastTimestamp = now;
+  if (state.demo) {
+    updateDemo(now);
+  } else if (state.playing) {
+    advanceOrdinary(dt);
+  }
+  updateOutputLabels();
+  appendLiveTrace();
+  drawMain();
+  requestAnimationFrame(animationFrame);
+}
+
+function pathFromPoints(points, transform, close) {
+  var parts = [];
+  points.forEach(function (point, index) {
+    var p = transform.toScreen(point);
+    parts.push((index === 0 ? 'M' : 'L') + fmt(p.x, 2) + ' ' + fmt(p.y, 2));
+  });
+  if (close) { parts.push('Z'); }
+  return parts.join(' ');
+}
+
+function svgLine(a, b, transform, color, width, dash) {
+  var pa = transform.toScreen(a);
+  var pb = transform.toScreen(b);
+  return '<line x1="' + fmt(pa.x,2) + '" y1="' + fmt(pa.y,2) + '" x2="' + fmt(pb.x,2) + '" y2="' + fmt(pb.y,2) + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+}
+
+function exportSvg() {
+  var width = 1000;
+  var height = 700;
+  var pose = poseFor(state.mechanism, state.angleDeg);
+  var transform = makeTransform(width, height, collectScenePoints(pose));
+  var fullCurve = state.curves[state.mechanism].map(function (sample) { return sample.point; });
+  var straightCurve = currentAnalysis().rows.map(function (row) { return row.point; });
+  var analysis = currentAnalysis();
+  var title = MECHANISMS[state.mechanism].name + ' — WattChebyshevLab exact coupler export';
+  var parts = [];
+  parts.push('<?xml version="1.0" encoding="UTF-8"?>');
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">');
+  parts.push('<title>' + xmlEscape(title) + '</title>');
+  parts.push('<desc>Generated locally by WattChebyshevLab. Units in the mechanism model are millimetres; screen scaling is uniform. No physical print claim is embedded or implied.</desc>');
+  parts.push('<rect width="100%" height="100%" fill="#fbfcfe"/>');
+  parts.push('<path d="' + pathFromPoints(fullCurve, transform, state.mechanism !== 'watt') + '" fill="none" stroke="#9aa9bb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+  parts.push('<path d="' + pathFromPoints(straightCurve, transform, false) + '" fill="none" stroke="#188a62" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>');
+  parts.push(svgLine(pose.fixedInput, pose.fixedOutput, transform, '#263043', 3, '6 6'));
+  pose.links.forEach(function (link) {
+    parts.push(svgLine(link.a, link.b, transform, COLORS[link.kind], 8, null));
+  });
+  pose.joints.forEach(function (joint, index) {
+    var p = transform.toScreen(joint);
+    var fill = index === pose.joints.length-1 ? COLORS.tracer : COLORS.ground;
+    parts.push('<circle cx="' + fmt(p.x,2) + '" cy="' + fmt(p.y,2) + '" r="7" fill="' + fill + '" stroke="#fff" stroke-width="2"/>');
+  });
+  var fitA = { x: analysis.startPoint.x-analysis.axis.x*3, y: analysis.startPoint.y-analysis.axis.y*3 };
+  var fitB = { x: analysis.endPoint.x+analysis.axis.x*3, y: analysis.endPoint.y+analysis.axis.y*3 };
+  parts.push(svgLine(fitA, fitB, transform, '#c43d4b', 2, '8 7'));
+  var caption = 'input ' + fmt(state.angleDeg, 2) + ' deg; max deviation ' + fmt(analysis.maxAbsDeviationMm, 5) + ' mm over ' + fmt(analysis.strokeProjectionMm, 3) + ' mm; velocity variation ' + fmt(analysis.velocityVariationPct, 2) + '%';
+  parts.push('<text x="24" y="32" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#142033">' + xmlEscape(title) + '</text>');
+  parts.push('<text x="24" y="' + (height-24) + '" font-family="system-ui,sans-serif" font-size="14" fill="#405066">' + xmlEscape(caption) + '</text>');
+  parts.push('</svg>');
+  var svg = parts.join('\n');
+  var anchor = document.createElement('a');
+  anchor.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  anchor.download = 'wattchebyshev_' + state.mechanism + '_coupler.svg';
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setText('statusLine', 'SVG generated locally in the browser download flow; no network request was made.');
+}
+
+function attachEvents() {
+  byId('mechanismSelect').addEventListener('change', function (event) {
+    cancelDemo(true);
+    configureMechanism(event.target.value, undefined, false);
+  });
+  byId('angleSlider').addEventListener('input', function (event) {
+    cancelDemo(true);
+    state.angleDeg = Number(event.target.value);
+    state.playing = false;
+    byId('playPauseButton').textContent = 'Resume motion';
+    updateOutputLabels();
+    drawMain();
+  });
+  byId('speedSlider').addEventListener('input', function (event) {
+    state.speedDeg = Number(event.target.value);
+    updateOutputLabels();
+  });
+  byId('magnificationSlider').addEventListener('input', function () {
+    updateOutputLabels();
+    drawErrorGraph();
+  });
+  byId('playPauseButton').addEventListener('click', function () {
+    cancelDemo(true);
+    state.playing = !state.playing;
+    byId('playPauseButton').textContent = state.playing ? 'Pause motion' : 'Resume motion';
+  });
+  byId('resetTraceButton').addEventListener('click', function () {
+    state.trace = [];
+    setText('traceCount', '0 live trace samples');
+    drawMain();
+  });
+  byId('demoButton').addEventListener('click', startDemo);
+  byId('cancelDemoButton').addEventListener('click', function () { cancelDemo(false); });
+  byId('exportSvgButton').addEventListener('click', exportSvg);
+  window.addEventListener('resize', drawAll);
+}
+
+computeKinematicsCache();
+updateComparisonTable();
+attachEvents();
+configureMechanism('watt', 'Offline studio ready. Watt linkage loaded first; use the selector or start the 30 s judge demo.', false);
+requestAnimationFrame(animationFrame);
+}());
+</script>
+</body>
+</html>
