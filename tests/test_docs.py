@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
 WORKSHEET = (ROOT / 'INSTRUCTABLES_WORKSHEET.md').read_text(encoding='utf-8')
 SCAD = (ROOT / 'cad' / 'watt_chebyshev_reference.scad').read_text(encoding='ascii')
+LICENSE_TEXT = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+THIRD_PARTY_NOTICES = (ROOT / 'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
 DIMENSIONS = json.loads((ROOT / 'cad' / 'dimensions.json').read_text(encoding='ascii'))
 
 
@@ -94,6 +96,26 @@ class DocumentationHonestyTest(unittest.TestCase):
         self.assertIn('to be written only after real printing', WORKSHEET)
         self.assertIn('must not be filled with fabricated results', WORKSHEET)
         self.assertIn('Physical print completed and honestly documented', WORKSHEET)
+
+    def test_mit_license_and_complete_earcut_notice_exist(self):
+        self.assertIn('MIT License', LICENSE_TEXT)
+        self.assertIn('Permission is hereby granted, free of charge', LICENSE_TEXT)
+        self.assertIn('ISC License', THIRD_PARTY_NOTICES)
+        self.assertIn('Copyright (c) 2026, Mapbox', THIRD_PARTY_NOTICES)
+        self.assertIn('Permission to use, copy, modify, and/or distribute this software', THIRD_PARTY_NOTICES)
+        self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', THIRD_PARTY_NOTICES)
+        self.assertIn('LICENSE', README)
+        self.assertIn('THIRD_PARTY_NOTICES.md', README)
+
+    def test_hardware_architecture_docs_match_collision_model(self):
+        self.assertIn('no pin flange protrudes below the base', README)
+        self.assertIn('hardware-level audit', README)
+        self.assertIn('zero rigid-body collision violations', README)
+        self.assertIn('Per-joint bill of materials', README)
+        self.assertIn('fixed-output pin is slender through the lower tiers', WORKSHEET)
+        self.assertIn('zero collision violations', WORKSHEET)
+        self.assertEqual(0, DIMENSIONS['collision_audits']['chebyshev_lambda']['collision_violations'])
+        self.assertGreaterEqual(DIMENSIONS['collision_audits']['chebyshev_lambda']['minimum_hardware_clearance_lower_bound_mm'], 0.30)
 
 
 class OpenScadReferenceTest(unittest.TestCase):

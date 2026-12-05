@@ -23,7 +23,8 @@ IDEAL_BORE_DIAMETER_MM = 2.0 * IDEAL_BORE_RADIUS_MM
 BORE_SEGMENTS = 64
 INSCRIBED_BORE_COMPENSATION = 1.0 / math.cos(math.pi / BORE_SEGMENTS)
 BORE_POLYGON_RADIUS_MM = IDEAL_BORE_RADIUS_MM * INSCRIBED_BORE_COMPENSATION
-SNAP_RIDGE_RADIUS_MM = 2.82
+SNAP_RIDGE_RADIAL_INTERFERENCE_MM = 0.20
+SNAP_RIDGE_RADIUS_MM = IDEAL_BORE_RADIUS_MM + SNAP_RIDGE_RADIAL_INTERFERENCE_MM
 PIN_FLANGE_RADIUS_MM = 3.8
 PIN_RELIEF_RADIUS_MM = 1.2
 PIN_SLOT_WIDTH_DEG = 40.0
@@ -470,6 +471,84 @@ def mesh_volume(triangles):
     return volume
 
 
+def regular_polygon_loop(center, radius, segments, clockwise=True, start_angle=0.0):
+    """Return a regular XY polygon loop with exact shared vertex coordinates."""
+    if radius <= 0.0 or segments < 3:
+        raise ValueError('invalid regular polygon loop')
+    direction = -1.0 if clockwise else 1.0
+    points = []
+    for index in range(segments):
+        angle = start_angle + direction * TAU * index / segments
+        points.append((
+            center[0] + radius * math.cos(angle),
+            center[1] + radius * math.sin(angle),
+        ))
+    if clockwise and signed_area(points) >= 0.0:
+        raise ValueError('clockwise polygon loop has the wrong orientation')
+    if not clockwise and signed_area(points) <= 0.0:
+        raise ValueError('counter-clockwise polygon loop has the wrong orientation')
+    return points
+
+
+def revolution_ring(center, radius, z, segments):
+    """CCW ring in the XY plane, using the plate hole loop's exact vertices."""
+    loop = list(reversed(regular_polygon_loop((0.0, 0.0), radius, segments, clockwise=True)))
+    return [(center[0] + x, center[1] + y, z) for x, y in loop]
+
+
+def add_revolution_profile(triangles, center, profile, segments):
+    """Add outward-oriented surface bands for a z/radius surface of revolution.
+
+    ``profile`` is an ordered sequence of ``(z, radius)`` rings from the base
+    of the exposed post upward.  Adjacent rings may share z (an annular horizontal
+    shoulder) or radius (a cylindrical wall).  Every ring uses one aligned CCW
+    angular grid, so adjacent bands share exact directed boundary edges.
+    """
+    if len(profile) < 2:
+        raise ValueError('a revolution profile needs at least two rings')
+    rings = [revolution_ring(center, radius, z, segments) for z, radius in profile]
+    for ring_index in range(len(rings) - 1):
+        lower = rings[ring_index]
+        upper = rings[ring_index + 1]
+        z0 = profile[ring_index][0]
+        z1 = profile[ring_index + 1][0]
+        r0 = profile[ring_index][1]
+        r1 = profile[ring_index + 1][1]
+        if abs(z0 - z1) <= 1.0e-12 and abs(r0 - r1) <= 1.0e-12:
+            raise ValueError('revolution profile contains a duplicate ring')
+        for index in range(segments):
+            following = (index + 1) % segments
+            p00 = lower[index]
+            p01 = lower[following]
+            p10 = upper[index]
+            p11 = upper[following]
+            add_triangle(triangles, p00, p01, p11)
+            add_triangle(triangles, p00, p11, p10)
+
+
+def add_revolution_cap(triangles, center, radius, z, segments, upward=True):
+    """Add a triangular disk cap sharing a revolution ring's exact boundary."""
+    ring = revolution_ring(center, radius, z, segments)
+    center_point = (center[0], center[1], z)
+    for index in range(segments):
+        following = (index + 1) % segments
+        if upward:
+            add_triangle(triangles, center_point, ring[index], ring[following])
+        else:
+            add_triangle(triangles, center_point, ring[following], ring[index])
+
+
+def solid_revolution_mesh(profile, segments=BORE_SEGMENTS):
+    """Build a closed solid of revolution about the Z axis as one shell."""
+    triangles = []
+    bottom_z, bottom_radius = profile[0]
+    top_z, top_radius = profile[-1]
+    add_revolution_cap(triangles, (0.0, 0.0), bottom_radius, bottom_z, segments, upward=False)
+    add_revolution_profile(triangles, (0.0, 0.0), profile, segments)
+    add_revolution_cap(triangles, (0.0, 0.0), top_radius, top_z, segments, upward=True)
+    return triangles
+
+
 
 # ---------------------------------------------------------------------------
 # Kit-specific planar profiles and solids
@@ -631,7 +710,7 @@ def slotted_pin_mesh(shaft_top, segments=PIN_ANGULAR_SEGMENTS):
         (z_slot, 2.5),
         (shaft_top - 0.35, 2.5),
         (shaft_top + 0.1, 2.36),
-        (shaft_top + 0.65, 2.82),
+        (shaft_top + 0.9, SNAP_RIDGE_RADIUS_MM),
         (z_top - 0.35, 2.35),
         (z_top, 1.8),
     ]
@@ -812,7 +891,8 @@ def slotted_pin_mesh(shaft_top, segments=PIN_ANGULAR_SEGMENTS):
         'slot_floor_z_mm': z_slot,
         'relief_floor_z_mm': z_relief,
         'central_relief_bore_diameter_mm': r_inner * 2.0,
-        'snap_ridge_max_diameter_mm': 5.64,
+        'snap_ridge_max_diameter_mm': SNAP_RIDGE_RADIUS_MM * 2.0,
+        'snap_ridge_radial_interference_mm': SNAP_RIDGE_RADIAL_INTERFERENCE_MM,
         'slot_count': 4,
         'slot_width_deg': PIN_SLOT_WIDTH_DEG,
         'finger_width_deg': PIN_FINGER_WIDTH_DEG,

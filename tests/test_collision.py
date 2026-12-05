@@ -102,9 +102,16 @@ class TierArchitectureTest(unittest.TestCase):
         self.assertGreaterEqual(min(gap01, gap12), 0.30)
         self.assertGreaterEqual(kin.BASE_TO_TIER0_GAP_MM, 0.30)
 
-    def test_snap_tips_stop_before_unconnected_tiers(self):
-        self.assertGreaterEqual(kin.tier_bottom_z(1) - kin.FIXED_INPUT_SNAP_TIP_Z_MM, 0.30)
-        self.assertGreaterEqual(kin.tier_bottom_z(2) - kin.MOVING_JOINT_SNAP_TIP_Z_MM, 0.30)
+    def test_pin_tips_stop_before_unconnected_tiers(self):
+        self.assertGreaterEqual(kin.tier_bottom_z(1) - kin.FIXED_INPUT_POST_TIP_Z_MM, 0.30)
+        self.assertGreaterEqual(kin.tier_bottom_z(2) - kin.JOINT_A_PIN_TIP_Z_MM, 0.30)
+        self.assertGreaterEqual(kin.FIXED_OUTPUT_CONE_START_Z_MM - kin.tier_top_z(1), 0.30)
+
+    def test_fixed_pin_seat_is_flush_with_base_bottom(self):
+        self.assertLess(kin.FIXED_INPUT_SEAT_CONE_START_Z_MM, kin.BASE_THICKNESS_MM)
+        self.assertLess(kin.FIXED_OUTPUT_SEAT_CONE_START_Z_MM, kin.BASE_THICKNESS_MM)
+        self.assertAlmostEqual(2.82, kin.BORE_INRADIUS_MM, places=12)
+        self.assertGreater(kin.FIXED_PIN_SEAT_RADIUS_MM, kin.BORE_INRADIUS_MM)
 
     def test_pin_bore_clearance_exceeds_required_fdm_clearance(self):
         self.assertAlmostEqual(0.32, 2.82 - 2.50, places=12)
@@ -149,14 +156,36 @@ class CollisionSweepTest(unittest.TestCase):
         audits = kin.all_collision_audits(samples_continuous=721, samples_watt=491)
         for mechanism, audit in audits.items():
             with self.subTest(mechanism=mechanism):
-                pin = audit['pin_stack_model']
-                self.assertGreaterEqual(pin['fixed_output_shaft_min_unconnected_clearance_mm'], 0.30)
-                self.assertGreaterEqual(pin['fixed_input_tip_to_coupler_air_gap_mm'], 0.30)
-                self.assertGreaterEqual(pin['moving_joint_tip_to_output_air_gap_mm'], 0.30)
+                pin = audit['pin_tip_model']
+                self.assertGreaterEqual(pin['output_post_shaft_min_unconnected_clearance_mm'], 0.30)
+                self.assertGreaterEqual(pin['fixed_input_post_tip_to_coupler_air_gap_mm'], 0.30)
+                self.assertGreaterEqual(pin['joint_a_tip_to_output_air_gap_mm'], 0.30)
         self.assertAlmostEqual(
             0.7979589711327097,
-            audits['chebyshev_lambda']['pin_stack_model']['fixed_output_shaft_min_unconnected_clearance_mm'],
+            audits['chebyshev_lambda']['pin_tip_model']['output_post_shaft_min_unconnected_clearance_mm'],
             places=6,
+        )
+
+    def test_hardware_level_sweep_regression_counters(self):
+        audits = kin.all_collision_audits(samples_continuous=1441, samples_watt=991)
+        for mechanism, audit in audits.items():
+            with self.subTest(mechanism=mechanism):
+                self.assertEqual(0, audit['collision_violations'])
+                self.assertGreater(audit['hardware_pair_sample_count'], 0)
+                self.assertGreaterEqual(audit['minimum_hardware_clearance_lower_bound_mm'], 0.30)
+                self.assertGreaterEqual(audit['moving_part_to_base_minimum_air_gap_mm'], 0.30)
+                self.assertEqual(
+                    'separate top-inserted fixed-output pin with printable conical shoulder above the coupler tier',
+                    audit['output_support_model']['type'],
+                )
+        self.assertAlmostEqual(
+            0.4,
+            audits['chebyshev_lambda']['output_support_model']['coupler_to_support_minimum_vertical_gap_mm'],
+            places=9,
+        )
+        self.assertGreaterEqual(
+            audits['chebyshev_lambda']['pin_tip_model']['output_post_shaft_min_unconnected_clearance_mm'],
+            0.30,
         )
 
     def test_generator_audit_agrees_with_independent_audit(self):

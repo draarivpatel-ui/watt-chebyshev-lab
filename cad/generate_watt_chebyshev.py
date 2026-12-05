@@ -31,7 +31,9 @@ MINIMUM_REQUIRED_CLEARANCE_MM = kin.MINIMUM_REQUIRED_CLEARANCE_MM
 
 # The plate is indexed by exact hole IDs rather than visual ink.  C/H/W are the
 # fixed pivots for Chebyshev, Hoekens, and Watt.  D1-D4 are datum holes for
-# squaring or pinning the plate to a fixture.  Coordinates are plate-local mm.
+# squaring or pinning the plate to a fixture.  Fixed-pivot pins are separate
+# top-inserted parts installed only for the active build, so unused pivot holes
+# stay empty and cannot collide with the moving linkage.  Coordinates are mm.
 PIVOT_HOLES = {
     'H1_input': (42.0, 47.0),
     'H2_output': (65.0, 47.0),
@@ -232,11 +234,11 @@ def validate_hole_index():
 
 
 def build_baseplate():
-    """Build the indexed base plate as one manifold shell.
+    """Build the flat indexed base plate as one manifold shell.
 
-    Pivot holes pass completely through the plate.  Index ticks are shallow
-    recessed pockets with shared boundaries; they are not overlapping surface
-    decals or raised obstructions.
+    All pivot and datum holes pass completely through the plate.  The active
+    fixed-pivot pins are separate top-inserted parts; the plate itself has no
+    upward posts and no downward protrusions.
     """
     outer = mesh.rounded_rectangle(BASE_WIDTH_MM, BASE_HEIGHT_MM, BASE_CORNER_RADIUS_MM, corner_segments=10)
     holes = [mesh.compensated_hole(center) for center in PIVOT_HOLES.values()]
@@ -269,6 +271,7 @@ def build_baseplate():
         'pivot_hole_count': len(holes),
         'ideal_bore_diameter_mm': mesh.IDEAL_BORE_DIAMETER_MM,
         'bore_polygon_effective_diameter_note': '64-sided bore circumradius compensated so flats are tangent to the ideal bore circle',
+        'flat_bottom_note': 'the bottom face is planar at z=0; fixed pins are installed from the top and are nominally flush, never protruding below it',
         'index_grooves': [
             {
                 'id': groove['id'],
@@ -285,7 +288,6 @@ def build_baseplate():
         'surface_triangles': len(bottom_surface) + len(top_surface),
     }
     return triangles, metadata
-
 
 def build_link_mesh(spec_id):
     spec = LINK_SPECS[spec_id]
@@ -340,93 +342,121 @@ def build_links_print_plate():
     return triangles, {'layout': layout, 'link_geometry': geometry_metadata, 'loose_part_count': len(layout)}
 
 
-def build_pins_print_plate():
-    """Build the pin/spacer plate for the custom snap-aware z-tier stack.
-
-    Pin lengths are not arbitrary: shaft_top=10 mm is the minimum manifold
-    flexure length and is used for fixed-input and moving joints; the tall
-    fixed-output shaft reaches the high output tier.  Tracer holes are used
-    directly as index points rather than adding un-swept protruding tracer
-    pins to the moving assembly.
-    """
-    pin_plans = [
-        {'part': 'fixed_input_low_pin', 'kind': 'fixed_input', 'shaft_top_mm': 10.0, 'x': 10.0, 'y': 10.0, 'use': 'fixed input pivot; snap tip remains below the coupler tier'},
-        {'part': 'fixed_input_low_pin_spare', 'kind': 'spare_fixed_input', 'shaft_top_mm': 10.0, 'x': 22.0, 'y': 10.0, 'use': 'spare fixed-input pin'},
-        {'part': 'moving_joint_pin_1', 'kind': 'moving_joint', 'shaft_top_mm': 10.0, 'x': 34.0, 'y': 10.0, 'use': 'moving joint A or B'},
-        {'part': 'moving_joint_pin_2', 'kind': 'moving_joint', 'shaft_top_mm': 10.0, 'x': 46.0, 'y': 10.0, 'use': 'moving joint A or B'},
-        {'part': 'moving_joint_pin_spare_1', 'kind': 'spare_moving_joint', 'shaft_top_mm': 10.0, 'x': 58.0, 'y': 10.0, 'use': 'spare moving-joint pin'},
-        {'part': 'moving_joint_pin_spare_2', 'kind': 'spare_moving_joint', 'shaft_top_mm': 10.0, 'x': 70.0, 'y': 10.0, 'use': 'spare moving-joint pin'},
-        {'part': 'fixed_output_tall_pin', 'kind': 'fixed_output', 'shaft_top_mm': 21.5, 'x': 82.0, 'y': 10.0, 'use': 'fixed output pivot reaching the high tier-2 output rocker'},
-        {'part': 'fixed_output_tall_pin_spare', 'kind': 'spare_fixed_output', 'shaft_top_mm': 21.5, 'x': 94.0, 'y': 10.0, 'use': 'spare fixed-output tall pin'},
+def fixed_input_pin_profile():
+    return [
+        (0.0, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_INPUT_SEAT_CONE_START_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_INPUT_SEAT_CONE_END_Z_MM, kin.FIXED_PIN_SEAT_RADIUS_MM),
+        (kin.FIXED_INPUT_SEAT_CONE_END_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_INPUT_POST_TIP_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
     ]
-    pin_specs = {}
-    for shaft_top in sorted(set(item['shaft_top_mm'] for item in pin_plans)):
-        pin_specs[shaft_top] = mesh.slotted_pin_mesh(shaft_top)
+
+
+def fixed_output_pin_profile():
+    tier2_bottom = kin.tier_bottom_z(2)
+    return [
+        (0.0, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_SEAT_CONE_START_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_SEAT_CONE_END_Z_MM, kin.FIXED_PIN_SEAT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_SEAT_CONE_END_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_CONE_START_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_CONE_END_Z_MM, kin.FIXED_OUTPUT_SHOULDER_RADIUS_MM),
+        (tier2_bottom, kin.FIXED_OUTPUT_SHOULDER_RADIUS_MM),
+        (tier2_bottom, kin.PIN_SHAFT_RADIUS_MM),
+        (kin.FIXED_OUTPUT_POST_TIP_Z_MM, kin.PIN_SHAFT_RADIUS_MM),
+    ]
+
+
+def build_fixed_pin(kind):
+    if kind == 'fixed_input':
+        profile = fixed_input_pin_profile()
+    elif kind == 'fixed_output':
+        profile = fixed_output_pin_profile()
+    else:
+        raise ValueError('unknown fixed pin kind ' + kind)
+    return mesh.solid_revolution_mesh(profile), {
+        'profile_z_radius_mm': [list(item) for item in profile],
+        'overall_height_mm': profile[-1][0],
+        'seat_radius_mm': kin.FIXED_PIN_SEAT_RADIUS_MM,
+        'seat_contact_radius_mm': kin.BORE_INRADIUS_MM,
+        'seat_contact_z_mm': kin.BASE_THICKNESS_MM,
+        'bottom_z_mm': 0.0,
+    }
+
+
+def build_pins_print_plate():
+    """Build fixed-pivot pins, moving-joint snap pins, and inter-tier spacers."""
+    pin_plans = [
+        {'part': 'fixed_input_pin', 'kind': 'fixed_input', 'x': 10.0, 'y': 10.0, 'use': 'top-inserted fixed input pivot for the active build'},
+        {'part': 'fixed_input_pin_spare', 'kind': 'fixed_input', 'x': 22.0, 'y': 10.0, 'use': 'spare fixed-input pivot pin'},
+        {'part': 'fixed_output_pin', 'kind': 'fixed_output', 'x': 34.0, 'y': 10.0, 'use': 'top-inserted fixed output pivot with high support shoulder'},
+        {'part': 'fixed_output_pin_spare', 'kind': 'fixed_output', 'x': 46.0, 'y': 10.0, 'use': 'spare fixed-output pivot pin'},
+        {'part': 'moving_joint_pin_1', 'kind': 'moving_joint', 'x': 58.0, 'y': 10.0, 'use': 'moving joint A or B; one required at each joint'},
+        {'part': 'moving_joint_pin_2', 'kind': 'moving_joint', 'x': 70.0, 'y': 10.0, 'use': 'moving joint A or B; one required at each joint'},
+        {'part': 'moving_joint_pin_spare_1', 'kind': 'moving_joint', 'x': 82.0, 'y': 10.0, 'use': 'spare moving-joint pin'},
+        {'part': 'moving_joint_pin_spare_2', 'kind': 'moving_joint', 'x': 94.0, 'y': 10.0, 'use': 'spare moving-joint pin'},
+    ]
+    moving_pin_spec = mesh.slotted_pin_mesh(kin.MOVING_PIN_SHAFT_TOP_RELATIVE_Z_MM)
 
     triangles = []
     layout = []
     for item in pin_plans:
-        spec = pin_specs[item['shaft_top_mm']]
-        triangles.extend(mesh.translate_triangles(spec['triangles'], (item['x'], item['y'], 0.0)))
-        layout.append({
+        if item['kind'] in ('fixed_input', 'fixed_output'):
+            pin_triangles, fixed_metadata = build_fixed_pin(item['kind'])
+            entry_metadata = fixed_metadata
+            shank_diameter = mesh.PIN_NOMINAL_DIAMETER_MM
+        else:
+            pin_triangles = moving_pin_spec['triangles']
+            entry_metadata = {
+                'overall_height_mm': moving_pin_spec['overall_height_mm'],
+                'central_relief_bore_diameter_mm': moving_pin_spec['central_relief_bore_diameter_mm'],
+                'slot_count': moving_pin_spec['slot_count'],
+                'slot_width_deg': moving_pin_spec['slot_width_deg'],
+                'finger_width_deg': moving_pin_spec['finger_width_deg'],
+                'slot_width_at_relief_bore_mm': moving_pin_spec['slot_width_at_relief_bore_mm'],
+                'flexure_radial_wall_mm': moving_pin_spec['flexure_radial_wall_mm'],
+            }
+            shank_diameter = mesh.PIN_NOMINAL_DIAMETER_MM
+        triangles.extend(mesh.translate_triangles(pin_triangles, (item['x'], item['y'], 0.0)))
+        entry = {
             'part': item['part'],
             'kind': item['kind'],
             'use': item['use'],
             'center_xy_mm': [item['x'], item['y']],
-            'flange_diameter_mm': mesh.PIN_FLANGE_RADIUS_MM * 2.0,
-            'shank_diameter_mm': mesh.PIN_NOMINAL_DIAMETER_MM,
-            'shaft_top_z_mm': spec['shaft_top_z_mm'],
-            'overall_height_mm': spec['overall_height_mm'],
-            'central_relief_bore_diameter_mm': spec['central_relief_bore_diameter_mm'],
-            'snap_ridge_max_diameter_mm': spec['snap_ridge_max_diameter_mm'],
-            'slot_count': spec['slot_count'],
-            'slot_width_deg': spec['slot_width_deg'],
-            'finger_width_deg': spec['finger_width_deg'],
-            'slot_width_at_relief_bore_mm': spec['slot_width_at_relief_bore_mm'],
-            'flexure_radial_wall_mm': spec['flexure_radial_wall_mm'],
-        })
+            'shank_diameter_mm': shank_diameter,
+        }
+        entry.update(entry_metadata)
+        if item['kind'] == 'moving_joint' or item['kind'] == 'spare_moving_joint':
+            entry.update({
+                'flange_diameter_mm': mesh.PIN_FLANGE_RADIUS_MM * 2.0,
+                'shaft_top_z_mm': moving_pin_spec['shaft_top_z_mm'],
+                'snap_ridge_max_diameter_mm': moving_pin_spec['snap_ridge_max_diameter_mm'],
+                'snap_ridge_radial_interference_mm': moving_pin_spec['snap_ridge_radial_interference_mm'],
+            })
+        layout.append(entry)
 
     spacer_inner_radius = mesh.PIN_SHAFT_RADIUS_MM + 0.35
-    spacer_outer_radius = 4.05
+    spacer_outer_radius = kin.FIXED_OUTPUT_SHOULDER_RADIUS_MM
     gap01 = kin.vertical_gap_between_tiers(0, 1)
     gap12 = kin.vertical_gap_between_tiers(1, 2)
-    snap_retention = kin.MOVING_JOINT_SNAP_TIP_Z_MM - kin.tier_top_z(1)
     spacer_plans = []
-    for index in range(2):
-        spacer_plans.append({
-            'part': 'fixed_input_base_spacer_%d' % (index + 1),
-            'kind': 'fixed_input_base_spacer',
-            'height_mm': kin.BASE_TO_TIER0_GAP_MM,
-            'x': 10.0 + 10.0 * index,
-            'y': 28.0,
-            'use': '1.60 mm spacer column below tier-0 input at the fixed input pivot; one required plus spare',
-        })
     for index in range(3):
         spacer_plans.append({
             'part': 'input_coupler_gap_spacer_%d' % (index + 1),
             'kind': 'input_coupler_gap_spacer',
             'height_mm': gap01,
-            'x': 40.0 + 10.0 * index,
+            'x': 10.0 + 10.0 * index,
             'y': 28.0,
-            'use': '2.60 mm spacer for the input-to-coupler pin stack at moving joint A; one required plus spares',
+            'use': '2.60 mm spacer in the moving joint A stack; one required plus spares',
         })
     for index in range(3):
-        spacer_plans.append({
-            'part': 'snap_retention_collar_%d' % (index + 1),
-            'kind': 'snap_retention_collar',
-            'height_mm': snap_retention,
-            'x': 70.0 + 10.0 * index,
-            'y': 28.0,
-            'use': '2.20 mm collar consuming the moving-joint snap tip below the high output tier',
-        })
-    for index in range(4):
         spacer_plans.append({
             'part': 'coupler_output_gap_spacer_%d' % (index + 1),
             'kind': 'coupler_output_gap_spacer',
             'height_mm': gap12,
-            'x': 10.0 + 10.0 * index,
-            'y': 44.0,
-            'use': '2.80 mm spacer for the coupler-to-output pin stack; use only above the swept coupler plane',
+            'x': 50.0 + 10.0 * index,
+            'y': 28.0,
+            'use': '2.80 mm spacer in the moving joint B stack; one required plus spares',
         })
 
     spacer_layout = []
@@ -450,9 +480,32 @@ def build_pins_print_plate():
         'spacer_count': len(spacer_layout),
         'pin_bore_ideal_diameter_mm': mesh.IDEAL_BORE_DIAMETER_MM,
         'pin_radial_clearance_mm': mesh.PIN_RADIAL_CLEARANCE_MM,
+        'snap_ridge_radial_interference_mm': mesh.SNAP_RIDGE_RADIAL_INTERFERENCE_MM,
+        'fixed_pivot_policy': 'fixed input and output pins are separate top-inserted parts used only at the two active pivot holes; their narrow bottom ends are nominally flush with z=0 and never project below the base',
+        'per_joint_bill_of_materials': [
+            {
+                'joint': 'fixed input',
+                'hardware': 'one fixed_input pin inserted from the top; conical seat stops at the base-top bore rim and the shaft tip ends at z=10.80 mm',
+                'spacers': [],
+            },
+            {
+                'joint': 'moving joint A (input to coupler)',
+                'hardware': 'one moving_joint pin inserted upward with flange bottom at z=4.40 mm',
+                'spacers': ['one 2.60 mm input_coupler_gap_spacer between tier-0 top and tier-1 bottom'],
+            },
+            {
+                'joint': 'moving joint B (coupler to output)',
+                'hardware': 'one moving_joint pin inserted upward with flange bottom at z=10.00 mm',
+                'spacers': ['one 2.80 mm coupler_output_gap_spacer between tier-1 top and tier-2 bottom'],
+            },
+            {
+                'joint': 'fixed output',
+                'hardware': 'one fixed_output pin inserted from the top; slender shaft clears lower tiers and the printable conical shoulder supports tier 2 at z=17.00 mm',
+                'spacers': [],
+            },
+        ],
         'tracer_policy': 'exact tracer points are the coupler bore centers; no protruding tracer pin is part of the swept collision model',
     }
-
 
 def plate_point_for_mechanism(mechanism_id, point):
     if mechanism_id == 'watt':
@@ -642,19 +695,26 @@ def generate():
             'link_thickness_mm': kin.LINK_THICKNESS_MM,
             'tier_bottom_z_mm': list(kin.TIER_BOTTOM_Z_MM),
             'tier_air_gaps_mm': [kin.vertical_gap_between_tiers(0, 1), kin.vertical_gap_between_tiers(1, 2)],
-            'fixed_input_snap_tip_z_mm': kin.FIXED_INPUT_SNAP_TIP_Z_MM,
-            'moving_joint_snap_tip_z_mm': kin.MOVING_JOINT_SNAP_TIP_Z_MM,
+            'fixed_input_post_tip_z_mm': kin.FIXED_INPUT_POST_TIP_Z_MM,
+            'joint_a_pin_tip_z_mm': kin.JOINT_A_PIN_TIP_Z_MM,
+            'joint_b_pin_tip_z_mm': kin.JOINT_B_PIN_TIP_Z_MM,
+            'fixed_output_cone_start_z_mm': kin.FIXED_OUTPUT_CONE_START_Z_MM,
+            'fixed_output_cone_end_z_mm': kin.FIXED_OUTPUT_CONE_END_Z_MM,
             'tier_order': kin.TIER_ORDER,
             'minimum_required_clearance_mm': kin.MINIMUM_REQUIRED_CLEARANCE_MM,
         },
         'pivot_system': {
-            'pin_shaft_diameter_mm': mesh.PIN_NOMINAL_DIAMETER_MM,
-            'pin_shaft_radius_mm': mesh.PIN_SHAFT_RADIUS_MM,
+            'fixed_pivot_type': 'separate top-inserted fixed-pivot pins; no underside fixed-pivot pin flanges',
+            'moving_pin_shaft_diameter_mm': mesh.PIN_NOMINAL_DIAMETER_MM,
+            'moving_pin_shaft_radius_mm': mesh.PIN_SHAFT_RADIUS_MM,
             'ideal_bore_diameter_mm': mesh.IDEAL_BORE_DIAMETER_MM,
             'pin_bore_radial_clearance_mm': mesh.PIN_RADIAL_CLEARANCE_MM,
             'pin_bore_diametral_clearance_mm': mesh.PIN_DIAMETRAL_CLEARANCE_MM,
             'bore_polygon_segments': mesh.BORE_SEGMENTS,
             'snap_ridge_max_diameter_mm': mesh.SNAP_RIDGE_RADIUS_MM * 2.0,
+            'snap_ridge_radial_interference_mm': mesh.SNAP_RIDGE_RADIAL_INTERFERENCE_MM,
+            'fixed_input_post_collar_radius_mm': kin.FIXED_INPUT_POST_COLLAR_RADIUS_MM,
+            'fixed_output_shoulder_radius_mm': kin.FIXED_OUTPUT_SHOULDER_RADIUS_MM,
         },
         'baseplate': base_metadata,
         'link_print_plate': link_metadata,

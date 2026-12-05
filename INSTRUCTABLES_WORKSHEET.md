@@ -91,14 +91,17 @@ Interpretation to preserve in the article: Watt is straightest over the shortest
 
 ## 7. CAD design notes
 
-- Flat print plates separate the base, loose arms, and snap pins/spacers.
+- Flat print plates separate the base, loose arms, fixed pins, moving snap pins, and spacers.
 - Three moving z tiers prevent accidental rigid-body collisions.
 - Input-to-coupler air gap is 2.60 mm and coupler-to-output air gap is 2.80 mm, both above the 0.30 mm design minimum.
 - Pin shafts are nominally 5.00 mm in diameter.
 - Ideal pivot bores are 5.64 mm in diameter, a 0.32 mm radial clearance.
+- Fixed-pivot pins insert from the top only at the two holes used by the active build. Their bottom ends are nominally flush with the flat z=0 base bottom, so no flange holds the plate off the table.
+- The fixed-output pin is slender through the lower tiers and uses a printable conical shoulder above the coupler tier to support the output link at z=17.00 mm.
 - Assembly previews are suspended inspection models and are not print-in-place parts.
-- The custom tier heights leave 0.40 mm/0.60 mm snap-tip air gaps before unconnected coupler/output tiers.
+- The custom tier heights leave 0.40 mm/0.60 mm pin-tip air gaps before unconnected coupler/output tiers.
 - Exact tracer points are bore centers; no un-audited protruding tracer pin is required.
+- The hardware-level sweep models the base, fixed-pin profiles, moving-pin flanges and snap heads, spacers, and link capsules, with zero collision violations.
 - The base plate contains precision indexed holes and shallow recessed 10 mm index ticks.
 
 ## 8. Proposed future Instructable structure
@@ -106,7 +109,7 @@ Interpretation to preserve in the article: Watt is straightest over the shortest
 1. **Introduction** — why exact straight-line motion was historically difficult.
 2. **The math** — circle intersections, coupler curves, endpoint-line deviation, velocity ratio.
 3. **Mechanism comparison** — Watt vs Chebyshev lambda vs Hoekens with the honest table above.
-4. **CAD design** — indexed plate, z-tier arms, snap-pivot pins, tracer bores.
+4. **CAD design** — indexed plate, z-tier arms, fixed pins, moving snap pins, spacer stacks, tracer bores.
 5. **Offline simulator** — screenshots/screen recording of `index.html` if created later.
 6. **Printing step** — to be written only after real printing; include printer, material, settings, failures, and measurements honestly.
 7. **Assembly step** — to be written only after real assembly; include actual fit corrections.

@@ -104,6 +104,93 @@ def stl_bounds(stl):
     return (min(xs), max(xs)), (min(ys), max(ys)), (min(zs), max(zs))
 
 
+
+
+def shell_signed_volumes(stl):
+    adjacency = {}
+    vertices = set()
+    for item in stl['triangles']:
+        for index in range(3):
+            a = item['vertices'][index]
+            b = item['vertices'][(index + 1) % 3]
+            vertices.add(a)
+            vertices.add(b)
+            adjacency.setdefault(a, set()).add(b)
+            adjacency.setdefault(b, set()).add(a)
+    volumes = []
+    seen = set()
+    for vertex in vertices:
+        if vertex in seen:
+            continue
+        stack = [vertex]
+        seen.add(vertex)
+        component = set()
+        while stack:
+            current = stack.pop()
+            component.add(current)
+            for neighbor in adjacency[current]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+        volume = sum(
+            triangle_signed_volume(item['vertices'])
+            for item in stl['triangles']
+            if item['vertices'][0] in component
+        )
+        volumes.append(volume)
+    return volumes
+
+def shell_count(stl):
+    adjacency = {}
+    vertices = set()
+    for item in stl['triangles']:
+        for index in range(3):
+            a = item['vertices'][index]
+            b = item['vertices'][(index + 1) % 3]
+            vertices.add(a)
+            vertices.add(b)
+            adjacency.setdefault(a, set()).add(b)
+            adjacency.setdefault(b, set()).add(a)
+    seen = set()
+    count = 0
+    for vertex in vertices:
+        if vertex in seen:
+            continue
+        count += 1
+        stack = [vertex]
+        seen.add(vertex)
+        while stack:
+            current = stack.pop()
+            for neighbor in adjacency[current]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+    return count
+
+
+def bed_and_overhang_metrics(stl):
+    zmin = min(vertex[2] for item in stl['triangles'] for vertex in item['vertices'])
+    bed_area = 0.0
+    unsupported_overhang_area = 0.0
+    for item in stl['triangles']:
+        a, b, c = item['vertices']
+        geometric = cross(sub(b, a), sub(c, a))
+        length = norm(geometric)
+        area = length / 2.0
+        if length <= 0.0:
+            continue
+        nz = geometric[2] / length
+        at_bed = all(abs(vertex[2] - zmin) <= 1.0e-5 for vertex in item['vertices'])
+        if nz < 0.0 and at_bed:
+            bed_area += area
+        elif nz < 0.0:
+            horizontal = math.hypot(geometric[0] / length, geometric[1] / length)
+            overhang_deg = math.degrees(math.atan2(-nz, horizontal))
+            if overhang_deg > 45.0 + 1.0e-7:
+                unsupported_overhang_area += area
+    return zmin, bed_area, unsupported_overhang_area
+
+
 class StlFileFrameTest(unittest.TestCase):
     def test_exact_expected_stl_set_exists(self):
         actual = sorted(path.name for path in CAD.glob('wattchebyshev_*.stl'))
@@ -169,6 +256,32 @@ class StlFileFrameTest(unittest.TestCase):
                 self.assertEqual([], bad[:5], '%d non-manifold edges' % len(bad))
                 for edge in directed:
                     self.assertEqual(1, directed.get((edge[1], edge[0]), 0), 'oriented boundary edge')
+
+
+class DirectBinaryStlRegressionTest(unittest.TestCase):
+    def test_exact_connected_shell_count_per_physical_part(self):
+        expected = {
+            'wattchebyshev_indexed_baseplate.stl': 1,
+            'wattchebyshev_link_arm_print_plate.stl': 9,
+            'wattchebyshev_snap_pin_print_plate.stl': 14,
+            'wattchebyshev_watt_z_tier_assembly_preview.stl': 4,
+            'wattchebyshev_chebyshev_lambda_z_tier_assembly_preview.stl': 4,
+            'wattchebyshev_hoekens_z_tier_assembly_preview.stl': 4,
+        }
+        for filename, count in expected.items():
+            with self.subTest(filename=filename):
+                stl = read_binary_stl(CAD / filename)
+                self.assertEqual(count, shell_count(stl))
+                for volume in shell_signed_volumes(stl):
+                    self.assertGreater(volume, 0.0)
+
+    def test_printable_stls_have_real_bed_contact_and_zero_steep_overhang(self):
+        for filename in STL_FILES[:3]:
+            with self.subTest(filename=filename):
+                zmin, bed_area, overhang_area = bed_and_overhang_metrics(read_binary_stl(CAD / filename))
+                self.assertAlmostEqual(0.0, zmin, delta=1e-7)
+                self.assertGreater(bed_area, 10.0)
+                self.assertEqual(0.0, overhang_area)
 
 
 class StlMetricsTest(unittest.TestCase):
@@ -248,20 +361,27 @@ class CadLayoutTest(unittest.TestCase):
     def test_snap_pin_plate_contains_needed_pin_types_and_spacers(self):
         pin_data = DIMENSIONS['pin_print_plate']
         self.assertEqual(8, pin_data['pin_count'])
-        self.assertEqual(12, pin_data['spacer_count'])
+        self.assertEqual(6, pin_data['spacer_count'])
         self.assertAlmostEqual(0.32, pin_data['pin_radial_clearance_mm'], places=12)
+        self.assertAlmostEqual(0.20, pin_data['snap_ridge_radial_interference_mm'], places=12)
         kinds = [item['kind'] for item in pin_data['layout']]
         self.assertIn('fixed_input', kinds)
         self.assertIn('fixed_output', kinds)
         self.assertIn('moving_joint', kinds)
         self.assertNotIn('tracer', kinds)
         self.assertIn('bore centers', pin_data['tracer_policy'])
-        heights = sorted(set(item['shaft_top_z_mm'] for item in pin_data['layout']))
-        self.assertEqual([10.0, 21.5], heights)
-        slots = set(round(item['slot_width_deg'], 8) for item in pin_data['layout'])
-        self.assertEqual({40.0}, slots)
+        self.assertIn('never project below the base', pin_data['fixed_pivot_policy'])
+        moving = [item for item in pin_data['layout'] if item['kind'].endswith('moving_joint')]
+        self.assertEqual(4, len(moving))
+        self.assertEqual({10.0}, set(item['shaft_top_z_mm'] for item in moving))
+        self.assertEqual({40.0}, set(round(item['slot_width_deg'], 8) for item in moving))
+        fixed = [item for item in pin_data['layout'] if item['kind'] in ('fixed_input', 'fixed_output')]
+        self.assertEqual(4, len(fixed))
+        self.assertEqual([10.8, 21.0], sorted(set(item['overall_height_mm'] for item in fixed)))
         spacer_heights = sorted(set(round(item['height_mm'], 8) for item in pin_data['spacer_layout']))
-        self.assertEqual([1.6, 2.2, 2.6, 2.8], spacer_heights)
+        self.assertEqual([2.6, 2.8], spacer_heights)
+        joints = [item['joint'] for item in pin_data['per_joint_bill_of_materials']]
+        self.assertEqual(['fixed input', 'moving joint A (input to coupler)', 'moving joint B (coupler to output)', 'fixed output'], joints)
 
     def test_dimensions_json_contains_no_absolute_local_paths(self):
         text = (CAD / 'dimensions.json').read_text(encoding='ascii')

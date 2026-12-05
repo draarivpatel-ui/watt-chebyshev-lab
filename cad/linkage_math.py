@@ -11,21 +11,54 @@ import math
 TAU = math.tau if hasattr(math, 'tau') else math.pi * 2.0
 
 # Shared z-tier print architecture.  The levels are deliberately not a
-# uniform pitch: their heights also leave room for the minimum-length snap-pin
-# flexure tips.  Input and coupler are separated by 2.60 mm; coupler and output
-# by 2.80 mm.  Both values far exceed the 0.30 mm clearance floor.
+# uniform pitch: their heights also leave room for the pin seats and support
+# cones.  Input and coupler are separated by 2.60 mm; coupler and output by 2.80 mm.
+# Both values far exceed the 0.30 mm clearance floor.
 BASE_THICKNESS_MM = 4.0
 BASE_TO_TIER0_GAP_MM = 1.60
-PIN_FLANGE_THICKNESS_MM = 1.20
 LINK_THICKNESS_MM = 3.0
-TIER0_BOTTOM_MM = BASE_THICKNESS_MM + 0.40 + PIN_FLANGE_THICKNESS_MM
+TIER0_BOTTOM_MM = BASE_THICKNESS_MM + BASE_TO_TIER0_GAP_MM
 TIER_BOTTOM_Z_MM = (TIER0_BOTTOM_MM, 11.20, 17.00)
 LINK_BOSS_RADIUS_MM = 6.5
 MINIMUM_REQUIRED_CLEARANCE_MM = 0.30
 PIN_SHAFT_RADIUS_MM = 2.5
+PIN_RADIAL_CLEARANCE_MM = 0.32
+BORE_INRADIUS_MM = PIN_SHAFT_RADIUS_MM + PIN_RADIAL_CLEARANCE_MM
+SNAP_RIDGE_RADIAL_INTERFERENCE_MM = 0.20
+SNAP_RIDGE_RADIUS_MM = BORE_INRADIUS_MM + SNAP_RIDGE_RADIAL_INTERFERENCE_MM
 PIN_CLEARANCE_TIE_TOLERANCE_MM = 1.0e-12
-FIXED_INPUT_SNAP_TIP_Z_MM = 10.80
-MOVING_JOINT_SNAP_TIP_Z_MM = 16.40
+CLEARANCE_TOLERANCE_MM = 1.0e-9
+
+# Fixed pivots are separate top-inserted pins used only at the active holes.
+# The input pin stops below the coupler tier.  The output pin stays slender
+# through the lower tiers, then expands into a shallow printable cone and
+# shoulder only in the air gap immediately below the output link.
+FIXED_PIN_SEAT_RADIUS_MM = 3.7
+FIXED_INPUT_SEAT_CONE_END_Z_MM = TIER_BOTTOM_Z_MM[0]
+FIXED_OUTPUT_SEAT_CONE_END_Z_MM = 5.0
+FIXED_INPUT_SEAT_CONE_START_Z_MM = BASE_THICKNESS_MM - (BORE_INRADIUS_MM - PIN_SHAFT_RADIUS_MM) / ((FIXED_PIN_SEAT_RADIUS_MM - BORE_INRADIUS_MM) / (FIXED_INPUT_SEAT_CONE_END_Z_MM - BASE_THICKNESS_MM))
+FIXED_OUTPUT_SEAT_CONE_START_Z_MM = BASE_THICKNESS_MM - (BORE_INRADIUS_MM - PIN_SHAFT_RADIUS_MM) / ((FIXED_PIN_SEAT_RADIUS_MM - BORE_INRADIUS_MM) / (FIXED_OUTPUT_SEAT_CONE_END_Z_MM - BASE_THICKNESS_MM))
+FIXED_INPUT_POST_COLLAR_RADIUS_MM = FIXED_PIN_SEAT_RADIUS_MM
+FIXED_INPUT_POST_TIP_Z_MM = 10.80
+FIXED_OUTPUT_SHOULDER_RADIUS_MM = 4.05
+FIXED_OUTPUT_CONE_START_Z_MM = 14.60
+FIXED_OUTPUT_CONE_END_Z_MM = 16.40
+FIXED_OUTPUT_POST_TIP_Z_MM = 21.00
+
+# One moving snap-pin geometry is used at both moving joints.  Its 1.20 mm
+# flange ends exactly at the underside of the lower link in each joint stack;
+# the 10 mm shaft then passes through the two links and their intervening
+# spacer, while the flexible snap head stays clear of the next unconnected tier.
+MOVING_PIN_FLANGE_RADIUS_MM = 3.8
+MOVING_PIN_FLANGE_THICKNESS_MM = 1.20
+MOVING_PIN_SHAFT_TOP_RELATIVE_Z_MM = 10.0
+MOVING_PIN_TIP_RELATIVE_Z_MM = 12.0
+JOINT_A_PIN_FLANGE_BOTTOM_Z_MM = BASE_THICKNESS_MM + 0.40
+JOINT_A_PIN_TIP_Z_MM = JOINT_A_PIN_FLANGE_BOTTOM_Z_MM + MOVING_PIN_TIP_RELATIVE_Z_MM
+JOINT_B_PIN_FLANGE_BOTTOM_Z_MM = TIER_BOTTOM_Z_MM[1] - MOVING_PIN_FLANGE_THICKNESS_MM
+JOINT_B_PIN_TIP_Z_MM = JOINT_B_PIN_FLANGE_BOTTOM_Z_MM + MOVING_PIN_TIP_RELATIVE_Z_MM
+INPUT_PIVOT_PIN_TIP_Z_MM = FIXED_INPUT_POST_TIP_Z_MM
+
 TIER_ORDER = {
     'input': 0,
     'coupler': 1,
@@ -456,17 +489,87 @@ def segment_distance_2d(a, b, c, d):
     )
 
 
-def collision_audit(mechanism_id, sample_count):
-    """Conservative rigid-body clearance audit for one mechanism.
+def vertical_interval_gap(first_bottom, first_top, second_bottom, second_top):
+    if first_top < second_bottom:
+        return second_bottom - first_top
+    if second_top < first_bottom:
+        return first_bottom - second_top
+    return 0.0
 
-    Each moving link is treated as a full capsule of radius LINK_BOSS_RADIUS_MM
-    around its physical centerline, even though pivot bores remove material.
-    For the extended lambda/Hoekens couplers the capsule extends all the way to
-    the tracer end.  A reportable collision requires both horizontal clearance
-    and vertical clearance below 0.30 mm.  Intentional coaxial pivot joints are
-    still counted as horizontal overlaps for transparency, but the unique z
-    tiers keep every independent rigid body separated by at least 2.60 mm.
-    """
+
+def hardware_piece(name, z_bottom, z_top, radius, center):
+    return {
+        'name': name,
+        'z_bottom': z_bottom,
+        'z_top': z_top,
+        'radius': radius,
+        'center': center,
+    }
+
+
+def hardware_assemblies_for_pose(pose):
+    tier0_bottom = tier_bottom_z(0)
+    tier0_top = tier_top_z(0)
+    tier1_bottom = tier_bottom_z(1)
+    tier1_top = tier_top_z(1)
+    tier2_bottom = tier_bottom_z(2)
+    joint_a_shaft_top = JOINT_A_PIN_FLANGE_BOTTOM_Z_MM + MOVING_PIN_SHAFT_TOP_RELATIVE_Z_MM
+    joint_b_shaft_top = JOINT_B_PIN_FLANGE_BOTTOM_Z_MM + MOVING_PIN_SHAFT_TOP_RELATIVE_Z_MM
+    return {
+        'fixed_input_post': [
+            hardware_piece('input_pin_seat_cone', 0.0, FIXED_INPUT_SEAT_CONE_END_Z_MM, FIXED_PIN_SEAT_RADIUS_MM, pose['fixed_input']),
+            hardware_piece('input_post_shaft', FIXED_INPUT_SEAT_CONE_END_Z_MM, FIXED_INPUT_POST_TIP_Z_MM, PIN_SHAFT_RADIUS_MM, pose['fixed_input']),
+        ],
+        'fixed_output_post': [
+            hardware_piece('output_pin_seat_cone', 0.0, FIXED_OUTPUT_SEAT_CONE_END_Z_MM, FIXED_PIN_SEAT_RADIUS_MM, pose['fixed_output']),
+            hardware_piece('output_post_slender_shaft', FIXED_OUTPUT_SEAT_CONE_END_Z_MM, FIXED_OUTPUT_CONE_START_Z_MM, PIN_SHAFT_RADIUS_MM, pose['fixed_output']),
+            hardware_piece('output_support_cone_and_shoulder', FIXED_OUTPUT_CONE_START_Z_MM, tier2_bottom, FIXED_OUTPUT_SHOULDER_RADIUS_MM, pose['fixed_output']),
+            hardware_piece('output_post_upper_shaft', tier2_bottom, FIXED_OUTPUT_POST_TIP_Z_MM, PIN_SHAFT_RADIUS_MM, pose['fixed_output']),
+        ],
+        'joint_a_pin_stack': [
+            hardware_piece('joint_a_flange', JOINT_A_PIN_FLANGE_BOTTOM_Z_MM, tier0_bottom, MOVING_PIN_FLANGE_RADIUS_MM, pose['input_joint']),
+            hardware_piece('joint_a_shaft', tier0_bottom, joint_a_shaft_top, PIN_SHAFT_RADIUS_MM, pose['input_joint']),
+            hardware_piece('joint_a_spacer', tier0_top, tier1_bottom, FIXED_OUTPUT_SHOULDER_RADIUS_MM, pose['input_joint']),
+            hardware_piece('joint_a_snap_head', joint_a_shaft_top, JOINT_A_PIN_TIP_Z_MM, SNAP_RIDGE_RADIUS_MM, pose['input_joint']),
+        ],
+        'joint_b_pin_stack': [
+            hardware_piece('joint_b_flange', JOINT_B_PIN_FLANGE_BOTTOM_Z_MM, tier1_bottom, MOVING_PIN_FLANGE_RADIUS_MM, pose['output_joint']),
+            hardware_piece('joint_b_shaft', tier1_bottom, joint_b_shaft_top, PIN_SHAFT_RADIUS_MM, pose['output_joint']),
+            hardware_piece('joint_b_spacer', tier1_top, tier2_bottom, FIXED_OUTPUT_SHOULDER_RADIUS_MM, pose['output_joint']),
+            hardware_piece('joint_b_snap_head', joint_b_shaft_top, JOINT_B_PIN_TIP_Z_MM, SNAP_RIDGE_RADIUS_MM, pose['output_joint']),
+        ],
+    }
+
+
+HARDWARE_INTENTIONAL_LINKS = {
+    'fixed_input_post': frozenset(('input',)),
+    'fixed_output_post': frozenset(('output',)),
+    'joint_a_pin_stack': frozenset(('input', 'coupler')),
+    'joint_b_pin_stack': frozenset(('coupler', 'output')),
+}
+
+
+def clearance_lower_bound(horizontal_clearance, vertical_gap):
+    return math.hypot(max(0.0, horizontal_clearance), vertical_gap)
+
+
+def hardware_link_clearance(piece, link):
+    vertical_gap = vertical_interval_gap(
+        piece['z_bottom'], piece['z_top'], tier_bottom_z(link['tier']), tier_top_z(link['tier']))
+    centerline_distance = point_segment_distance_2d(piece['center'], link['start'], link['physical_end'])
+    horizontal_clearance = centerline_distance - (piece['radius'] + LINK_BOSS_RADIUS_MM)
+    return horizontal_clearance, vertical_gap, clearance_lower_bound(horizontal_clearance, vertical_gap), centerline_distance
+
+
+def hardware_pair_clearance(first, second):
+    vertical_gap = vertical_interval_gap(first['z_bottom'], first['z_top'], second['z_bottom'], second['z_top'])
+    center_distance = distance(first['center'], second['center'])
+    horizontal_clearance = center_distance - (first['radius'] + second['radius'])
+    return horizontal_clearance, vertical_gap, clearance_lower_bound(horizontal_clearance, vertical_gap), center_distance
+
+
+def collision_audit(mechanism_id, sample_count):
+    """Conservative hardware-level rigid-body clearance audit for one mechanism."""
     spec = MECHANISMS[mechanism_id]
     start = spec['collision_start_deg']
     end = spec['collision_end_deg']
@@ -475,33 +578,39 @@ def collision_audit(mechanism_id, sample_count):
     tier_gaps = [vertical_gap_between_tiers(0, 1), vertical_gap_between_tiers(1, 2)]
     if min(tier_gaps) < MINIMUM_REQUIRED_CLEARANCE_MM:
         raise AssertionError('custom z-tier levels do not preserve the required FDM clearance')
-    if FIXED_INPUT_SNAP_TIP_Z_MM + MINIMUM_REQUIRED_CLEARANCE_MM > tier_bottom_z(1):
-        raise AssertionError('fixed-input snap tip enters the coupler tier')
-    if MOVING_JOINT_SNAP_TIP_Z_MM + MINIMUM_REQUIRED_CLEARANCE_MM > tier_bottom_z(2):
-        raise AssertionError('moving-joint snap tip enters the output tier')
+    if FIXED_INPUT_POST_TIP_Z_MM + MINIMUM_REQUIRED_CLEARANCE_MM > tier_bottom_z(1):
+        raise AssertionError('fixed-input post tip enters the coupler tier')
+    if JOINT_A_PIN_TIP_Z_MM + MINIMUM_REQUIRED_CLEARANCE_MM > tier_bottom_z(2):
+        raise AssertionError('joint-A pin tip enters the output tier')
+    if FIXED_OUTPUT_CONE_START_Z_MM < tier_top_z(1) + MINIMUM_REQUIRED_CLEARANCE_MM:
+        raise AssertionError('output support cone starts inside the coupler clearance zone')
+    if JOINT_A_PIN_FLANGE_BOTTOM_Z_MM < BASE_THICKNESS_MM + MINIMUM_REQUIRED_CLEARANCE_MM:
+        raise AssertionError('joint-A moving flange does not clear the base plate')
 
     pair_samples = 0
+    hardware_pair_samples = 0
     connected_overlap_pair_samples = 0
     unconnected_overlap_pair_samples = 0
     violations = []
     minimum_vertical_gap = float('inf')
     minimum_horizontal_clearance = float('inf')
     minimum_clearance_lower_bound = float('inf')
+    minimum_hardware_clearance_lower_bound = float('inf')
     maximum_horizontal_overlap = 0.0
     max_closure_error = 0.0
     fixed_output_pin_min_clearance = float('inf')
     fixed_output_pin_closest = None
+    hardware_closest = None
+    moving_part_base_minimum_gap = min(
+        tier_bottom_z(0) - BASE_THICKNESS_MM,
+        JOINT_A_PIN_FLANGE_BOTTOM_Z_MM - BASE_THICKNESS_MM,
+    )
 
     for theta in sample_range(start, end, sample_count):
         pose = pose_for(mechanism_id, theta)
         max_closure_error = max(max_closure_error, pose['closure_error_mm'])
         links = pose['links']
 
-        # The long fixed-output pivot is a slender 5 mm shaft where it passes
-        # the input/coupler heights.  Its snap feature is above the output
-        # link, so radius 2.5 mm is the correct conservative radius for these
-        # unconnected swept bodies.  The output rocker itself is coaxial and
-        # therefore intentional rather than a collision.
         fixed_output = pose['fixed_output']
         for link_name in ('input', 'coupler'):
             link = links[link_name]
@@ -526,10 +635,11 @@ def collision_audit(mechanism_id, sample_count):
             if shaft_clearance < MINIMUM_REQUIRED_CLEARANCE_MM:
                 violations.append({
                     'theta_deg': theta,
-                    'first': 'fixed_output_pin_shaft',
+                    'first': 'fixed_output_post_slender_shaft',
                     'second': link_name,
                     'vertical_gap_mm': 0.0,
                     'horizontal_clearance_mm': shaft_clearance,
+                    'kind': 'fixed_post_to_unconnected_link',
                 })
 
         for first_name, second_name in itertools.combinations(sorted(links), 2):
@@ -539,14 +649,11 @@ def collision_audit(mechanism_id, sample_count):
             centerline_distance = segment_distance_2d(
                 first['start'], first['physical_end'], second['start'], second['physical_end'])
             horizontal_clearance = centerline_distance - 2.0 * LINK_BOSS_RADIUS_MM
-            if horizontal_clearance >= 0.0:
-                clearance_lower_bound = math.hypot(horizontal_clearance, vertical_gap)
-            else:
-                clearance_lower_bound = vertical_gap
+            lower_bound = clearance_lower_bound(horizontal_clearance, vertical_gap)
             pair_samples += 1
             minimum_vertical_gap = min(minimum_vertical_gap, vertical_gap)
             minimum_horizontal_clearance = min(minimum_horizontal_clearance, horizontal_clearance)
-            minimum_clearance_lower_bound = min(minimum_clearance_lower_bound, clearance_lower_bound)
+            minimum_clearance_lower_bound = min(minimum_clearance_lower_bound, lower_bound)
             if horizontal_clearance < 0.0:
                 maximum_horizontal_overlap = max(maximum_horizontal_overlap, -horizontal_clearance)
                 if first['joints'] & second['joints']:
@@ -561,7 +668,87 @@ def collision_audit(mechanism_id, sample_count):
                     'second': second_name,
                     'vertical_gap_mm': vertical_gap,
                     'horizontal_clearance_mm': horizontal_clearance,
+                    'kind': 'link_to_link',
                 })
+
+        assemblies = hardware_assemblies_for_pose(pose)
+        hardware_items = []
+        for assembly_name in sorted(assemblies):
+            for piece in assemblies[assembly_name]:
+                hardware_items.append((assembly_name, piece))
+
+        for assembly_name, piece in hardware_items:
+            intentional = HARDWARE_INTENTIONAL_LINKS[assembly_name]
+            for link_name in sorted(links):
+                if link_name in intentional:
+                    continue
+                horizontal, vertical, lower_bound, centerline_distance = hardware_link_clearance(piece, links[link_name])
+                hardware_pair_samples += 1
+                if lower_bound < minimum_hardware_clearance_lower_bound:
+                    minimum_hardware_clearance_lower_bound = lower_bound
+                    hardware_closest = {
+                        'kind': 'hardware_to_link',
+                        'assembly': assembly_name,
+                        'piece': piece['name'],
+                        'second': link_name,
+                        'theta_deg': theta,
+                        'horizontal_clearance_mm': horizontal,
+                        'vertical_gap_mm': vertical,
+                        'centerline_distance_mm': centerline_distance,
+                        'clearance_lower_bound_mm': lower_bound,
+                    }
+                if vertical < MINIMUM_REQUIRED_CLEARANCE_MM and horizontal < MINIMUM_REQUIRED_CLEARANCE_MM:
+                    violations.append({
+                        'theta_deg': theta,
+                        'first': assembly_name + ':' + piece['name'],
+                        'second': link_name,
+                        'vertical_gap_mm': vertical,
+                        'horizontal_clearance_mm': horizontal,
+                        'kind': 'hardware_to_link',
+                    })
+
+        for first_index in range(len(hardware_items)):
+            first_assembly, first_piece = hardware_items[first_index]
+            for second_index in range(first_index + 1, len(hardware_items)):
+                second_assembly, second_piece = hardware_items[second_index]
+                if first_assembly == second_assembly:
+                    continue
+                if first_assembly.startswith('fixed_') and second_assembly.startswith('fixed_'):
+                    continue
+                horizontal, vertical, lower_bound, center_distance_value = hardware_pair_clearance(first_piece, second_piece)
+                hardware_pair_samples += 1
+                if lower_bound < minimum_hardware_clearance_lower_bound:
+                    minimum_hardware_clearance_lower_bound = lower_bound
+                    hardware_closest = {
+                        'kind': 'hardware_to_hardware',
+                        'assembly': first_assembly,
+                        'piece': first_piece['name'],
+                        'second': second_assembly + ':' + second_piece['name'],
+                        'theta_deg': theta,
+                        'horizontal_clearance_mm': horizontal,
+                        'vertical_gap_mm': vertical,
+                        'centerline_distance_mm': center_distance_value,
+                        'clearance_lower_bound_mm': lower_bound,
+                    }
+                if vertical < MINIMUM_REQUIRED_CLEARANCE_MM and horizontal < MINIMUM_REQUIRED_CLEARANCE_MM:
+                    violations.append({
+                        'theta_deg': theta,
+                        'first': first_assembly + ':' + first_piece['name'],
+                        'second': second_assembly + ':' + second_piece['name'],
+                        'vertical_gap_mm': vertical,
+                        'horizontal_clearance_mm': horizontal,
+                        'kind': 'hardware_to_hardware',
+                    })
+
+    if moving_part_base_minimum_gap < MINIMUM_REQUIRED_CLEARANCE_MM:
+        violations.append({
+            'theta_deg': start,
+            'first': 'base_plate_top',
+            'second': 'moving_hardware_or_lowest_link',
+            'vertical_gap_mm': moving_part_base_minimum_gap,
+            'horizontal_clearance_mm': 0.0,
+            'kind': 'base_plate_clearance',
+        })
 
     return {
         'mechanism': mechanism_id,
@@ -569,35 +756,47 @@ def collision_audit(mechanism_id, sample_count):
         'theta_min_deg': start,
         'theta_max_deg': end,
         'pair_sample_count': pair_samples,
-        'model': 'conservative capsules to physical tracer ends; pivot bores treated as solid',
+        'hardware_pair_sample_count': hardware_pair_samples,
+        'model': 'hardware-level conservative capsules and cylindrical pin/support segments; pivot bores treated as solid; intentional coaxial joints excluded',
         'tier_order': dict(TIER_ORDER),
         'link_thickness_mm': LINK_THICKNESS_MM,
         'tier_bottom_z_mm': list(TIER_BOTTOM_Z_MM),
         'tier_air_gaps_mm': tier_gaps,
         'tier0_bottom_z_mm': tier_bottom_z(0),
-        'top_z_mm': tier_top_z(max(TIER_ORDER.values())),
+        'top_z_mm': max(tier_top_z(max(TIER_ORDER.values())), JOINT_B_PIN_TIP_Z_MM, FIXED_OUTPUT_POST_TIP_Z_MM),
         'base_to_lowest_link_air_gap_mm': BASE_TO_TIER0_GAP_MM,
+        'moving_part_to_base_minimum_air_gap_mm': moving_part_base_minimum_gap,
         'minimum_required_clearance_mm': MINIMUM_REQUIRED_CLEARANCE_MM,
         'minimum_vertical_gap_mm': minimum_vertical_gap,
         'minimum_horizontal_clearance_mm': minimum_horizontal_clearance,
         'maximum_horizontal_overlap_mm': maximum_horizontal_overlap,
         'minimum_clearance_lower_bound_mm': minimum_clearance_lower_bound,
+        'minimum_hardware_clearance_lower_bound_mm': minimum_hardware_clearance_lower_bound,
+        'hardware_closest': hardware_closest,
         'connected_overlap_pair_samples': connected_overlap_pair_samples,
         'unconnected_overlap_pair_samples': unconnected_overlap_pair_samples,
         'collision_violations': len(violations),
         'collision_violation_examples': violations[:5],
         'max_closure_error_mm': max_closure_error,
-        'pin_stack_model': {
-            'fixed_input_snap_tip_z_mm': FIXED_INPUT_SNAP_TIP_Z_MM,
-            'moving_joint_snap_tip_z_mm': MOVING_JOINT_SNAP_TIP_Z_MM,
-            'fixed_input_tip_to_coupler_air_gap_mm': tier_bottom_z(1) - FIXED_INPUT_SNAP_TIP_Z_MM,
-            'moving_joint_tip_to_output_air_gap_mm': tier_bottom_z(2) - MOVING_JOINT_SNAP_TIP_Z_MM,
-            'fixed_output_shaft_radius_mm': PIN_SHAFT_RADIUS_MM,
-            'fixed_output_shaft_min_unconnected_clearance_mm': fixed_output_pin_min_clearance,
-            'fixed_output_shaft_closest': fixed_output_pin_closest,
+        'pin_tip_model': {
+            'fixed_input_post_tip_z_mm': FIXED_INPUT_POST_TIP_Z_MM,
+            'joint_a_pin_tip_z_mm': JOINT_A_PIN_TIP_Z_MM,
+            'joint_b_pin_tip_z_mm': JOINT_B_PIN_TIP_Z_MM,
+            'fixed_input_post_tip_to_coupler_air_gap_mm': tier_bottom_z(1) - FIXED_INPUT_POST_TIP_Z_MM,
+            'joint_a_tip_to_output_air_gap_mm': tier_bottom_z(2) - JOINT_A_PIN_TIP_Z_MM,
+            'output_post_shaft_radius_mm': PIN_SHAFT_RADIUS_MM,
+            'output_post_shaft_min_unconnected_clearance_mm': fixed_output_pin_min_clearance,
+            'output_post_shaft_closest': fixed_output_pin_closest,
+        },
+        'output_support_model': {
+            'type': 'separate top-inserted fixed-output pin with printable conical shoulder above the coupler tier',
+            'cone_start_z_mm': FIXED_OUTPUT_CONE_START_Z_MM,
+            'cone_end_z_mm': FIXED_OUTPUT_CONE_END_Z_MM,
+            'shoulder_radius_mm': FIXED_OUTPUT_SHOULDER_RADIUS_MM,
+            'supports_output_at_z_mm': tier_bottom_z(2),
+            'coupler_to_support_minimum_vertical_gap_mm': FIXED_OUTPUT_CONE_START_Z_MM - tier_top_z(1),
         },
     }
-
 
 def all_collision_audits(samples_continuous=1441, samples_watt=991):
     return {

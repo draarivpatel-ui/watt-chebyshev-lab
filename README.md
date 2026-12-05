@@ -52,9 +52,10 @@ The print artifacts are flat plates; moving links are not print-in-place. Assemb
 ### Indexed base plate
 
 - Nominal plate: **150 × 110 × 4 mm**, rounded corners.
-- Ten precision through-bores, ideal diameter **5.64 mm** for a nominal 5.00 mm pin shaft and **0.32 mm radial clearance**.
+- Ten precision through-bores, ideal diameter **5.64 mm** for a nominal 5.00 mm pin shaft and **0.32 mm radial clearance**: six fixed-pivot holes and four fixture datum holes.
 - Bore polygons use 64 sides with circumradius compensation so polygon flats are tangent to the ideal bore circle.
 - Recessed, not raised, 0.35 mm-deep x/y index ticks at 10 mm spacing.
+- The bottom face is one flat z=0 surface. Fixed-pivot pins are separate top-inserted parts used only at the two holes required by the active build; unused holes remain empty, and no pin flange protrudes below the base.
 
 Pivot-hole coordinate table, plate-local mm:
 
@@ -77,13 +78,15 @@ Pivot-hole coordinate table, plate-local mm:
 | coupler, tier 1 | 11.20 mm | 14.20 mm | coupler/tracer extension |
 | output link, tier 2 | 17.00 mm | 20.00 mm | rocker or right Watt rocker |
 
-Input-to-coupler air gap: **2.60 mm**. Coupler-to-output air gap: **2.80 mm**. Both exceed the required **0.30 mm** minimum FDM clearance target. Base-to-tier-0 vertical offset: **1.60 mm**, leaving room for a 1.20 mm moving-pin flange plus a 0.40 mm air gap above the base. Custom snap-aware heights keep the fixed-input tip at z=10.80 mm (0.40 mm below the coupler) and the moving-joint tip at z=16.40 mm (0.60 mm below the output link). The deterministic audit models every moving link as a conservative capsule of radius 6.5 mm all the way to its physical tracer end and treats pivot bores as solid. It still reports **zero rigid-body collision violations** over:
+Input-to-coupler air gap: **2.60 mm**. Coupler-to-output air gap: **2.80 mm**. Both exceed the required **0.30 mm** minimum FDM clearance target. Base-to-tier-0 vertical offset: **1.60 mm**, leaving a 0.40 mm air gap below the joint-A moving-pin flange. The fixed-input pin ends at z=10.80 mm (0.40 mm below the coupler), and the joint-A moving-pin tip ends at z=16.40 mm (0.60 mm below the output link). The fixed-output pin is a slender 5 mm shaft through the lower tiers, then widens only above the coupler into a printable conical support shoulder that carries the output link at z=17.00 mm. The deterministic hardware-level audit models every moving link as a conservative capsule of radius 6.5 mm all the way to its physical tracer end, plus the fixed-pin profiles, moving-pin flanges, snap heads, spacers, and the base plate. It reports **zero rigid-body collision violations** over:
 
 - Watt input `-31°…+68°` (991 samples; broader than the straight-line claim window),
 - Chebyshev crank `0°…360°` (1441 samples),
 - Hoekens crank `0°…360°` (1441 samples).
 
-The audit records intentional horizontal overlaps at coaxial pivots and conservative unconnected crossings; they are separated vertically by the tier system. It also sweeps the slender 5 mm fixed-output shaft against unconnected input/coupler capsules. Exact tracer points are the coupler bore centers; no protruding tracer pin is part of the swept assembly. See `cad/dimensions.json` for exact counters.
+The audit records intentional horizontal overlaps at coaxial pivots and conservative unconnected crossings; they are separated vertically by the tier system. It also sweeps the slender 5 mm fixed-output shaft against unconnected input/coupler capsules and checks the moving pin hardware against the fixed pins and unconnected links. Exact tracer points are the coupler bore centers; no protruding tracer pin is part of the swept assembly. See `cad/dimensions.json` for exact counters.
+
+Per-joint bill of materials for any one build: one fixed-input pin at the active input hole, one fixed-output pin at the active output hole, one moving-joint pin plus one 2.60 mm spacer at joint A, and one moving-joint pin plus one 2.80 mm spacer at joint B. The print plate includes spares.
 
 `cad/dimensions.json` is canonicalized for byte reproducibility across supported Python versions. Finite floating-point values are rounded to ten decimal places, and absolute numerical noise below `1e-12` is written as zero; STL bytes are separately verified by hash.
 
@@ -93,12 +96,12 @@ The audit records intentional horizontal overlaps at coaxial pivots and conserva
 | --- | --- | ---: | ---: | ---: | ---: |
 | `cad/wattchebyshev_indexed_baseplate.stl` | printable base plate | 3,092 | 154,684 | 64795.491621 mm³ | 150.0 × 110.0 mm |
 | `cad/wattchebyshev_link_arm_print_plate.stl` | printable loose-arm plate | 7,800 | 390,084 | 12162.310607 mm³ | 141.5 × 85.0 mm |
-| `cad/wattchebyshev_snap_pin_print_plate.stl` | printable pins/spacers plate | 20,096 | 1,004,884 | 2647.410376 mm³ | 91.8 × 41.8 mm |
+| `cad/wattchebyshev_snap_pin_print_plate.stl` | printable pins/spacers plate | 13,632 | 681,684 | 2566.071813 mm³ | 91.85 × 26.1 mm |
 | `cad/wattchebyshev_watt_z_tier_assembly_preview.stl` | inspection-only preview | 5,692 | 284,684 | 68583.095157 mm³ | 150.0 × 110.0 mm |
 | `cad/wattchebyshev_chebyshev_lambda_z_tier_assembly_preview.stl` | inspection-only preview | 5,692 | 284,684 | 68778.095157 mm³ | 150.0 × 110.0 mm |
 | `cad/wattchebyshev_hoekens_z_tier_assembly_preview.stl` | inspection-only preview | 5,692 | 284,684 | 69187.595157 mm³ | 150.0 × 110.0 mm |
 
-Every STL is binary, byte-length consistent, oriented, edge-manifold, watertight by the shared-edge audit, positive-volume, and within the 180 × 180 mm bed envelope. The assembly previews are marked **do not print as one piece** because the moving links are suspended in air for z-tier inspection.
+Every STL is binary, byte-length consistent, oriented, edge-manifold, watertight by the shared-edge audit, positive-volume, and within the 180 × 180 mm bed envelope. Each printable plate has exactly one connected shell per physical part, a planar z=0 bed face, and zero measured unsupported overhang steeper than 45 degrees. The assembly previews are marked **do not print as one piece** because the moving links are suspended in air for z-tier inspection.
 
 ## Interactive studio features
 
@@ -116,6 +119,10 @@ Open `index.html` locally to access:
 ## OpenSCAD reference
 
 `cad/watt_chebyshev_reference.scad` is a dependency-free parametric reference. Set the `part` variable to `baseplate`, `links`, `pins`, `assembly_watt`, `assembly_chebyshev`, or `assembly_hoekens`. The Python generator remains authoritative for the exact embedded triangulation and shipped binary STL artifacts.
+
+## License and third-party notice
+
+Project text and original geometry code are offered under the MIT License in `LICENSE`. The planar triangulation section in `cad/mesh_core.py` is a Python adaptation of the ISC-licensed Mapbox earcut algorithm; the required copyright and license text are reproduced in `THIRD_PARTY_NOTICES.md`.
 
 ## Repository layout
 

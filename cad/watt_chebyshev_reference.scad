@@ -19,7 +19,7 @@ boss_r = 6.5;
 base_to_tier0_gap = 1.60;
 tier0_z = base_t + base_to_tier0_gap;
 
-// Custom snap-aware tier bottoms: input 5.6, coupler 11.2, output 17.0 mm.
+// Tier bottoms: input 5.6, coupler 11.2, output 17.0 mm.
 function tier_z(tier) = tier == 0 ? 5.6 : (tier == 1 ? 11.2 : 17.0);
 
 // Indexed plate holes: [id, x, y].  C/H/W are mechanism pivots; D are datum holes.
@@ -94,21 +94,34 @@ module link_print_plate() {
   translate([12, 86, 0]) hoekens_rocker();
 }
 
-// Simplified slotted snap-pin reference.  The Python STL is authoritative for
-// the exact manifold ridge, central relief bore, and 20-degree slot profile.
-module snap_pin(shaft_top=11) {
-  ridge_z = shaft_top + 1.42;
+// Simplified pivot-pin references.  The Python STL is authoritative for the
+// exact manifold ridges, cone seats, central relief bore, and 40-degree slots.
+module fixed_input_pin() {
+  cylinder(d=5.0, h=3.4181818);
+  translate([0, 0, 3.4181818]) cylinder(d1=5.0, d2=7.4, h=2.1818182);
+  translate([0, 0, 5.6]) cylinder(d=5.0, h=5.2);
+}
+
+module fixed_output_pin() {
+  cylinder(d=5.0, h=3.6363636);
+  translate([0, 0, 3.6363636]) cylinder(d1=5.0, d2=7.4, h=1.3636364);
+  translate([0, 0, 5.0]) cylinder(d=5.0, h=9.6);
+  translate([0, 0, 14.6]) cylinder(d1=5.0, d2=8.1, h=1.8);
+  translate([0, 0, 16.4]) cylinder(d=8.1, h=0.6);
+  translate([0, 0, 17.0]) cylinder(d=5.0, h=4.0);
+}
+
+module snap_pin(shaft_top=10) {
+  ridge_z = shaft_top + 0.9;
   top_z = shaft_top + 2.0;
   difference() {
     union() {
       cylinder(d=7.6, h=1.2);
       translate([0, 0, 1.2]) cylinder(d=5.0, h=shaft_top-1.2);
-      translate([0, 0, shaft_top+0.65]) cylinder(d1=4.72, d2=5.64, h=0.65);
-      translate([0, 0, ridge_z]) cylinder(d1=5.64, d2=3.6, h=top_z-ridge_z);
+      translate([0, 0, shaft_top+0.1]) cylinder(d1=4.72, d2=6.04, h=0.8);
+      translate([0, 0, ridge_z]) cylinder(d1=6.04, d2=3.6, h=top_z-ridge_z);
     }
-    // Central flexure relief.
     translate([0, 0, shaft_top-6.4]) cylinder(d=2.4, h=top_z-shaft_top+6.5);
-    // Four axial slots through the compliant upper section.
     for (angle = [0, 90, 180, 270]) {
       rotate([0, 0, angle]) translate([0, -0.85, shaft_top-5.0]) cube([3.4, 1.7, top_z-shaft_top+5.1]);
     }
@@ -123,13 +136,11 @@ module spacer(height) {
 }
 
 module pin_print_plate() {
-  for (i = [0:1]) translate([10+12*i, 10, 0]) snap_pin(10);
-  for (i = [0:3]) translate([34+12*i, 10, 0]) snap_pin(10);
-  for (i = [0:1]) translate([82+12*i, 10, 0]) snap_pin(21.5);
-  for (i = [0:1]) translate([10+10*i, 28, 0]) spacer(base_to_tier0_gap);
-  for (i = [0:2]) translate([40+10*i, 28, 0]) spacer(2.6);
-  for (i = [0:2]) translate([70+10*i, 28, 0]) spacer(2.2);
-  for (i = [0:3]) translate([10+10*i, 44, 0]) spacer(2.8);
+  for (i = [0:1]) translate([10+12*i, 10, 0]) fixed_input_pin();
+  for (i = [0:1]) translate([34+12*i, 10, 0]) fixed_output_pin();
+  for (i = [0:3]) translate([58+12*i, 10, 0]) snap_pin(10);
+  for (i = [0:2]) translate([10+10*i, 28, 0]) spacer(2.6);
+  for (i = [0:2]) translate([50+10*i, 28, 0]) spacer(2.8);
 }
 
 // Exact circle-circle intersection used by the planar four-bar references.
